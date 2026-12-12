@@ -22,7 +22,33 @@ let aiResults = [];           // AI搜索结果
 let aiSearchComplete = false; // AI搜索是否完成
 let isFetchingAI = false;     // 是否正在拉取AI结果
 let currentQuery = '';
+let resultsView = 'idle';
+let resultsCountMode = 'shown';
 const AI_BATCH_LIMIT = 6;     // 每次AI仅返回最多6条
+
+function escapeHtml(text) {
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function renderResultsCount() {
+    if (resultsCountMode === 'local') {
+        resultsCount.textContent = t('results.localCount', { n: localResults.length });
+        return;
+    }
+    if (resultsCountMode === 'none') {
+        resultsCount.textContent = t('results.noneCount');
+        return;
+    }
+    if (resultsCountMode === 'hidden') {
+        resultsCount.textContent = '';
+        return;
+    }
+    resultsCount.textContent = t('results.count', { n: currentDisplayedCount });
+}
 
 // 分类颜色映射缓存
 const categoryColorCache = new Map();
@@ -205,12 +231,13 @@ async function handleSearch() {
     const query = searchInput.value.trim();
     
     if (!query) {
-        alert('请输入搜索关键词');
+        alert(t('search.emptyAlert'));
         return;
     }
     
     console.log('🔎 用户搜索:', query);
     
+    resultsView = 'idle';
     // 隐藏热门推荐，显示加载动画
     hotSites.classList.add('hidden');
     results.classList.add('hidden');
@@ -267,11 +294,13 @@ async function handleSearch() {
             error: error
         });
         
+        resultsView = 'error-search';
+        resultsCountMode = 'hidden';
         loading.classList.add('hidden');
         results.classList.remove('hidden');
-        resultsTitle.textContent = '😢 搜索出错';
+        resultsTitle.textContent = t('results.errorTitle');
         resultsCount.textContent = '';
-        resultsList.innerHTML = '<p style="text-align:center;color:#ff3b30;padding:40px;">搜索出错，请检查您的网络连接或稍后重试</p>';
+        resultsList.innerHTML = '<p style="text-align:center;color:#ff3b30;padding:40px;">' + escapeHtml(t('results.errorNetwork')) + '</p>';
         loadMoreContainer.classList.add('hidden');
     }
 }
@@ -338,9 +367,12 @@ async function loadNextAIBatch() {
         aiSearchComplete = true;
         if (currentDisplayedCount <= localResults.length) {
             results.classList.remove('hidden');
-            resultsCount.textContent = `${localResults.length} 个本地结果`;
+            resultsCountMode = 'local';
+            if (resultsView === 'idle') resultsView = 'list';
+            renderResultsCount();
         }
-        alert(`AI 推荐加载失败：${error.message || '请检查本地服务和控制台日志'}`);
+        const detail = (window.AisouI18n && AisouI18n.translateError(error.message)) || error.message || t('results.aiFailFallback');
+        alert(t('results.aiFail', { message: detail || t('results.aiFailFallback') }));
     } finally {
         isFetchingAI = false;
         updateLoadMoreButton();
@@ -690,19 +722,23 @@ function displayResults(searchResults, query) {
     
     if (!Array.isArray(searchResults)) {
         console.error('searchResults 不是数组:', searchResults);
+        resultsView = 'error-generic';
+        resultsCountMode = 'hidden';
         results.classList.remove('hidden');
-        resultsTitle.textContent = '😢 搜索出错';
+        resultsTitle.textContent = t('results.errorTitle');
         resultsCount.textContent = '';
-        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">搜索过程中出现错误，请稍后重试</p>';
+        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">' + escapeHtml(t('results.errorGeneric')) + '</p>';
         loadMoreContainer.classList.add('hidden');
         return;
     }
     
     if (searchResults.length === 0) {
+        resultsView = 'empty';
+        resultsCountMode = 'hidden';
         results.classList.remove('hidden');
-        resultsTitle.textContent = '😢 没有找到相关网站';
+        resultsTitle.textContent = t('results.noneTitle');
         resultsCount.textContent = '';
-        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">试试其他关键词吧<br><br>💡 试试搜索："抠图"、"去水印"、"AI绘画"</p>';
+        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">' + t('results.noneBody') + '</p>';
         loadMoreContainer.classList.add('hidden');
         return;
     }
@@ -730,7 +766,8 @@ function displayResults(searchResults, query) {
     // 显示初始结果
     results.classList.remove('hidden');
     resultsTitle.textContent = '';
-    resultsCount.textContent = `${allSearchResults.length} 个结果`;
+    resultsCountMode = 'shown';
+    resultsCount.textContent = t('results.count', { n: allSearchResults.length });
     
     // 显示第一批结果
     displayMore();
@@ -752,7 +789,7 @@ async function handleLoadMore() {
     }
     
     loadMoreBtn.disabled = true;
-    loadMoreText.textContent = '加载中...';
+    loadMoreText.textContent = t('loadMore.loading');
     
     try {
         if (currentDisplayedCount < allSearchResults.length) {
@@ -783,7 +820,8 @@ function showResultsHint(message, duration = 2600) {
         results.insertBefore(hint, resultsList);
     }
 
-    hint.textContent = message;
+    hint.dataset.i18nKey = message;
+    hint.textContent = t(message);
     hint.classList.add('visible');
 
     if (resultsHintTimer) {
@@ -806,9 +844,11 @@ function displayMore() {
     // 如果本地结果为空，显示加载提示
     if (allSearchResults.length === 0) {
         console.log('⏳ 当前无结果，提示用户点击 AI 推荐...');
-        resultsCount.textContent = '暂无结果';
+        resultsView = 'awaiting';
+        resultsCountMode = 'none';
+        resultsCount.textContent = t('results.noneCount');
         resultsList.innerHTML = '';
-        showResultsHint('暂无匹配结果，可点击下方“更多推荐（AI推荐）”获取网站建议');
+        showResultsHint('results.emptyHint');
         updateLoadMoreButton();
         return;
     }
@@ -845,9 +885,11 @@ function displayMore() {
     }
     
     currentDisplayedCount = endIndex;
+    resultsView = 'list';
+    resultsCountMode = 'shown';
     
     // 更新结果计数
-    resultsCount.textContent = `${currentDisplayedCount} 个结果`;
+    resultsCount.textContent = t('results.count', { n: currentDisplayedCount });
     
     // 更新"更多推荐"按钮
     updateLoadMoreButton();
@@ -874,28 +916,28 @@ function updateLoadMoreButton() {
     if (canShowBuffered) {
         loadMoreContainer.classList.remove('hidden');
         loadMoreBtn.disabled = false;
-        loadMoreText.textContent = `更多推荐 (剩余 ${remainingBuffered} 个)`;
+        loadMoreText.textContent = t('loadMore.remaining', { n: remainingBuffered });
         return;
     }
     
     if (isFetchingAI) {
         loadMoreContainer.classList.remove('hidden');
         loadMoreBtn.disabled = true;
-        loadMoreText.textContent = 'AI 搜索中...';
+        loadMoreText.textContent = t('loadMore.aiSearching');
         return;
     }
     
     if (canTriggerAI) {
         loadMoreContainer.classList.remove('hidden');
         loadMoreBtn.disabled = false;
-        loadMoreText.textContent = '更多推荐 (AI推荐)';
+        loadMoreText.textContent = t('loadMore.ai');
         return;
     }
     
     if (localRemaining > 0) {
         loadMoreContainer.classList.remove('hidden');
         loadMoreBtn.disabled = false;
-        loadMoreText.textContent = `更多推荐 (剩余 ${localRemaining} 个)`;
+        loadMoreText.textContent = t('loadMore.remaining', { n: localRemaining });
         return;
     }
     
@@ -910,11 +952,11 @@ function createResultElement(site) {
     div.className = 'result-item';
     
     const isAI = site.source === 'ai';
-    const tagText = isAI ? 'AI推荐' : site.category;
+    const tagText = isAI ? t('tag.ai') : site.category;
     const subtypeText = !isAI && site.subtype ? site.subtype : '';
     
-    // 获取分类颜色
-    const colorScheme = getCategoryColor(tagText);
+    // 获取分类颜色。AI 标签用固定原文键，避免译文改变配色。
+    const colorScheme = getCategoryColor(isAI ? 'AI推荐' : tagText);
     
     // 创建标签样式
     const tagStyle = `background: ${colorScheme.bg}; color: ${colorScheme.text};`;
@@ -939,4 +981,66 @@ function createResultElement(site) {
     
     return div;
 }
+
+function refreshHintText() {
+    const hint = document.getElementById('resultsHint');
+    if (hint && hint.dataset.i18nKey && hint.classList.contains('visible')) {
+        hint.textContent = t(hint.dataset.i18nKey);
+    }
+}
+
+function refreshLocalizedDynamicText() {
+    if (!results || resultsView === 'idle' || results.classList.contains('hidden')) return;
+    const mode = resultsCountMode;
+
+    if (resultsView === 'error-search') {
+        resultsTitle.textContent = t('results.errorTitle');
+        resultsCountMode = 'hidden';
+        renderResultsCount();
+        resultsList.innerHTML = '<p style="text-align:center;color:#ff3b30;padding:40px;">' + escapeHtml(t('results.errorNetwork')) + '</p>';
+        return;
+    }
+
+    if (resultsView === 'error-generic') {
+        resultsTitle.textContent = t('results.errorTitle');
+        resultsCountMode = 'hidden';
+        renderResultsCount();
+        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">' + escapeHtml(t('results.errorGeneric')) + '</p>';
+        return;
+    }
+
+    if (resultsView === 'empty') {
+        resultsTitle.textContent = t('results.noneTitle');
+        resultsCountMode = 'hidden';
+        renderResultsCount();
+        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">' + t('results.noneBody') + '</p>';
+        return;
+    }
+
+    if (resultsView === 'awaiting') {
+        resultsCountMode = 'none';
+        renderResultsCount();
+        refreshHintText();
+        updateLoadMoreButton();
+        return;
+    }
+
+    if (resultsView === 'list') {
+        const shown = currentDisplayedCount;
+        resultsTitle.textContent = '';
+        resultsList.innerHTML = '';
+        for (let i = 0; i < shown; i += 1) {
+            const site = allSearchResults[i];
+            if (!site) continue;
+            const item = createResultElement(site);
+            if (item) resultsList.appendChild(item);
+        }
+        resultsCountMode = mode === 'local' ? 'local' : 'shown';
+        renderResultsCount();
+        refreshHintText();
+        updateLoadMoreButton();
+    }
+}
+
+document.addEventListener('aisou:lang', refreshLocalizedDynamicText);
 

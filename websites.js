@@ -38308,7 +38308,9 @@ const hotWebsites = [
     "https://www.bing.com"
 ];
 
-module.exports = {
-    websitesDatabase,
-    hotWebsites
-};
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        websitesDatabase,
+        hotWebsites
+    };
+}

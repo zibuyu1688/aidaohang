@@ -12,7 +12,7 @@
         </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>爱搜 AISearch - AI 驱动的精准导航</title>
+    <title data-i18n="meta.title">爱搜 AISearch - AI 驱动的精准导航</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
                     <span class="pinyin-s">S</span><span class="pinyin-e">e</span><span class="pinyin-r">a</span><span class="pinyin-c">r</span><span class="pinyin-h">c</span><span class="pinyin-h">h</span>
                 </span>
             </h1>
-            <p class="subtitle">AI 驱动&nbsp;&nbsp;最简洁的导航网站</p>
+            <p class="subtitle" data-i18n="subtitle">AI 驱动&nbsp;&nbsp;最简洁的导航网站</p>
         </div>
 
         <!-- 搜索框 -->
@@ -36,10 +36,11 @@
             <input 
                 type="text" 
                 id="searchInput" 
+                data-i18n-placeholder="search.placeholder"
                 placeholder="搜索网站或描述你的需求，如：抠图、Ai去水印..."
                 autocomplete="off"
             >
-            <button id="searchBtn" aria-label="搜索">
+            <button id="searchBtn" data-i18n-aria="search.aria" aria-label="搜索">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
@@ -49,7 +50,7 @@
 
                 <!-- AI 模型选择器 (已隐藏) -->
         <div class="model-selector hidden">
-            <span class="model-label">AI 模型:</span>
+            <span class="model-label" data-i18n="model.label">AI 模型:</span>
             <button id="deepseekBtn" class="model-btn active">🧠 DeepSeek</button>
             <button id="qwenBtn" class="model-btn">💡 Qwen</button>
         </div>
@@ -57,14 +58,14 @@
         <!-- 加载动画 -->
         <div id="loading" class="loading hidden">
             <div class="spinner"></div>
-            <p>爱搜精准搜索中...</p>
+            <p data-i18n="loading">爱搜精准搜索中...</p>
         </div>
 
         <!-- 搜索结果 -->
         <div id="results" class="results hidden">
             <div class="results-header">
                 <div class="results-title-section">
-                    <h2 id="resultsTitle">为你找到以下网站</h2>
+                    <h2 id="resultsTitle" data-i18n="results.title">为你找到以下网站</h2>
                     <span id="resultsCount"></span>
                 </div>
             </div>
@@ -76,20 +77,21 @@
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <polyline points="19 12 12 19 5 12"></polyline>
                     </svg>
-                    <span id="loadMoreText">更多推荐</span>
+                    <span id="loadMoreText" data-i18n="loadMore.default">更多推荐</span>
                 </button>
             </div>
         </div>
 
         <!-- 热门推荐 -->
         <div id="hotSites" class="hot-sites">
-            <h3>热门工具</h3>
+            <h3 data-i18n="hot.title">热门工具</h3>
             <div class="hot-list" id="hotList"></div>
         </div>
     </div>
 
     <!-- 第三方库 -->
     <!-- 本地脚本 -->
+    <script src="i18n.js"></script>
     <script src="config.js"></script>
     <script src="websites.js"></script>
     <script src="app.js"></script>

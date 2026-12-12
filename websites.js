@@ -38627,6 +38627,982 @@ const websitesDatabase = [
         "category": "AI写作工具",
         "subtype": "小说创作",
         "tags": ["AI", "写作", "小说", "创意", "润色"]
+    },
+    {
+        "name": "Nano Banana Pro",
+        "description": "谷歌 Gemini 图像模型的聊天式修图与生图工具，擅长写实风格与角色一致性",
+        "url": "https://nanobanana.com",
+        "category": "AI图像工具",
+        "subtype": "图像生成",
+        "tags": ["AI", "图像生成", "谷歌", "修图", "角色一致性"]
+    },
+    {
+        "name": "通义万相",
+        "description": "阿里通义旗下的 AI 图像生成模型，支持文生图、图像编辑与风格迁移，中文提示词友好",
+        "url": "https://tongyi.aliyun.com/wanxiang",
+        "category": "AI图像工具",
+        "subtype": "图像生成",
+        "tags": ["AI", "图像生成", "阿里", "文生图", "中文"]
+    },
+    {
+        "name": "SeaArt AI",
+        "description": "海外热门 AI 绘画平台，内置海量模型与工作流，支持文生图与图生图",
+        "url": "https://www.seaart.ai",
+        "category": "AI图片插画生成",
+        "subtype": "AI 绘画",
+        "tags": ["AI", "插画", "绘画", "模型社区", "文生图"]
+    },
+    {
+        "name": "Tensor.Art",
+        "description": "在线 AI 绘画平台，支持免费使用各类开源模型与 LoRA，适合插画创作",
+        "url": "https://tensor.art",
+        "category": "AI图片插画生成",
+        "subtype": "AI 绘画",
+        "tags": ["AI", "插画", "绘画", "开源模型", "LoRA"]
+    },
+    {
+        "name": "Drawever",
+        "description": "AI 插画与插图生成工具，可根据文字描述生成风格统一的系列插画",
+        "url": "https://drawever.com",
+        "category": "AI图片插画生成",
+        "subtype": "插图生成",
+        "tags": ["AI", "插画", "插图", "风格统一"]
+    },
+    {
+        "name": "抠图帮",
+        "description": "国内在线 AI 抠图工具，支持人像、商品与证件照的一键背景去除",
+        "url": "https://www.koutubang.com",
+        "category": "AI图片背景移除",
+        "subtype": "背景移除",
+        "tags": ["AI", "抠图", "背景移除", "证件照"]
+    },
+    {
+        "name": "BackgroundCut",
+        "description": "AI 背景移除工具，支持批量处理与 API 调用，适合电商批量抠图",
+        "url": "https://backgroundcut.co",
+        "category": "AI图片背景移除",
+        "subtype": "背景移除",
+        "tags": ["AI", "抠图", "背景移除", "批量", "API"]
+    },
+    {
+        "name": "PhotoAI",
+        "description": "AI 照片编辑工具，提供物体移除、背景替换与画质增强等一站式修图能力",
+        "url": "https://photoai.com",
+        "category": "AI图片物体抹除",
+        "subtype": "物体抹除",
+        "tags": ["AI", "物体抹除", "修图", "背景替换"]
+    },
+    {
+        "name": "ObjectRemover",
+        "description": "在线 AI 物体移除工具，圈选即可去除照片中的路人、文字与杂物",
+        "url": "https://objectremover.com",
+        "category": "AI图片物体抹除",
+        "subtype": "物体抹除",
+        "tags": ["AI", "物体抹除", "修图", "去杂物"]
+    },
+    {
+        "name": "Watermark.io",
+        "description": "AI 水印去除工具，可批量清除图片中的文字水印与台标",
+        "url": "https://watermark.io",
+        "category": "AI图片物体抹除",
+        "subtype": "去水印",
+        "tags": ["AI", "去水印", "物体抹除", "批量"]
+    },
+    {
+        "name": "Topaz Labs",
+        "description": "专业级 AI 图像放大与画质增强软件，摄影后期常用，放大后细节保留出色",
+        "url": "https://www.topazlabs.com",
+        "category": "AI图片无损放大",
+        "subtype": "无损放大",
+        "tags": ["AI", "放大", "画质增强", "摄影", "专业"]
+    },
+    {
+        "name": "Real-ESRGAN",
+        "description": "开源的图像超分辨率模型，可在本地或在线放大图片并去除压缩噪点",
+        "url": "https://github.com/xinntao/Real-ESRGAN",
+        "category": "AI图片无损放大",
+        "subtype": "超分辨率",
+        "tags": ["AI", "放大", "超分辨率", "开源", "模型"]
+    },
+    {
+        "name": "CodeFormer",
+        "description": "开源的人脸修复模型，可修复模糊、破损与老旧照片中的人脸细节",
+        "url": "https://github.com/sczhou/CodeFormer",
+        "category": "AI图片优化修复",
+        "subtype": "人像修复",
+        "tags": ["AI", "修复", "人脸", "开源", "老照片"]
+    },
+    {
+        "name": "GFPGAN",
+        "description": "开源的人脸盲复原模型，可将低质量人脸照片恢复为清晰图像",
+        "url": "https://github.com/TencentARC/GFPGAN",
+        "category": "AI图片优化修复",
+        "subtype": "人像修复",
+        "tags": ["AI", "修复", "人脸", "开源", "腾讯"]
+    },
+    {
+        "name": "醒图",
+        "description": "字节跳动旗下 AI 修图工具，提供人像精修、老照片修复与智能调色",
+        "url": "https://www.xingtu.cn",
+        "category": "AI图片优化修复",
+        "subtype": "人像精修",
+        "tags": ["AI", "修图", "人像", "老照片", "字节跳动"]
+    },
+    {
+        "name": "LinkFox",
+        "description": "跨境电商 AI 图像生成工具，专注亚马逊等平台的商品主图与场景图制作",
+        "url": "https://www.linkfox.ai",
+        "category": "AI商品图生成",
+        "subtype": "跨境商品图",
+        "tags": ["AI", "商品图", "跨境", "亚马逊", "电商"]
+    },
+    {
+        "name": "SellerPic",
+        "description": "面向跨境卖家的 AI 商品图工具，支持白底图、场景图与模特图快速生成",
+        "url": "https://www.sellerpic.ai",
+        "category": "AI商品图生成",
+        "subtype": "跨境商品图",
+        "tags": ["AI", "商品图", "跨境", "白底图", "电商"]
+    },
+    {
+        "name": "LinkPix",
+        "description": "青虎 AI 旗下跨境电商图像工具，主打商品图生成与图片智能翻译",
+        "url": "https://www.linkpix.ai",
+        "category": "AI商品图生成",
+        "subtype": "跨境商品图",
+        "tags": ["AI", "商品图", "跨境", "图片翻译", "电商"]
+    },
+    {
+        "name": "Tripo AI",
+        "description": "AI 3D 模型生成平台，输入文字或图片即可生成可编辑的三维模型与贴图",
+        "url": "https://tripo3d.com",
+        "category": "AI 3D模型生成",
+        "subtype": "3D 生成",
+        "tags": ["AI", "3D", "模型生成", "文生3D", "贴图"]
+    },
+    {
+        "name": "Rodin",
+        "description": "Hyper3D 出品的 AI 3D 模型生成工具，擅长生成高质量网格与 PBR 材质",
+        "url": "https://hyper3d.ai",
+        "category": "AI 3D模型生成",
+        "subtype": "3D 生成",
+        "tags": ["AI", "3D", "模型生成", "PBR", "网格"]
+    },
+    {
+        "name": "腾讯混元3D",
+        "description": "腾讯开源的 3D 生成模型，可从文字或图片快速生成高质量三维模型",
+        "url": "https://3d.hunyuan.tencent.com",
+        "category": "AI 3D模型生成",
+        "subtype": "3D 生成",
+        "tags": ["AI", "3D", "模型生成", "腾讯", "开源"]
+    },
+    {
+        "name": "TRELLIS",
+        "description": "微软开源的 3D 资产生成模型，支持文本与图像到高质量三维模型的转换",
+        "url": "https://trellis3d.github.io",
+        "category": "AI 3D模型生成",
+        "subtype": "3D 生成",
+        "tags": ["AI", "3D", "模型生成", "微软", "开源"]
+    },
+    {
+        "name": "Lovart",
+        "description": "一站式 AI 设计智能体，聚合主流生图与生视频模型，从灵感到交付全流程完成",
+        "url": "https://www.lovart.ai",
+        "category": "AI设计工具",
+        "subtype": "设计智能体",
+        "tags": ["AI", "设计", "智能体", "多模型", "创意"]
+    },
+    {
+        "name": "Dzine",
+        "description": "AI 设计工具，提供风格一致的图像生成与可控编辑，适合品牌视觉创作",
+        "url": "https://www.dzine.ai",
+        "category": "AI设计工具",
+        "subtype": "设计生成",
+        "tags": ["AI", "设计", "图像生成", "品牌视觉"]
+    },
+    {
+        "name": "ComfyUI",
+        "description": "开源的节点式 AI 图像生成工作流工具，可精细控制扩散模型的每一步",
+        "url": "https://www.comfy.org",
+        "category": "AI设计工具",
+        "subtype": "工作流",
+        "tags": ["AI", "设计", "工作流", "开源", "扩散模型"]
+    },
+    {
+        "name": "Pitch",
+        "description": "面向团队的 AI 演示文稿协作平台，提供智能模板、实时协作与数据嵌入",
+        "url": "https://pitch.com",
+        "category": "AI幻灯片和演示",
+        "subtype": "协作演示",
+        "tags": ["AI", "PPT", "协作", "演示", "团队"]
+    },
+    {
+        "name": "Formula Bot",
+        "description": "AI 公式生成工具，用自然语言描述需求即可生成 Excel 与 Google Sheets 公式",
+        "url": "https://formulabot.com",
+        "category": "AI表格数据处理",
+        "subtype": "公式生成",
+        "tags": ["AI", "表格", "Excel", "公式", "办公"]
+    },
+    {
+        "name": "Bricks",
+        "description": "AI 表格工具，用自然语言处理表格数据并一键生成可视化看板与报告",
+        "url": "https://www.thebricks.com",
+        "category": "AI表格数据处理",
+        "subtype": "智能表格",
+        "tags": ["AI", "表格", "数据分析", "可视化", "看板"]
+    },
+    {
+        "name": "Numerous AI",
+        "description": "嵌入 Excel 与 Google Sheets 的 AI 插件，可批量生成文本、分类数据与提取信息",
+        "url": "https://numerous.ai",
+        "category": "AI表格数据处理",
+        "subtype": "表格插件",
+        "tags": ["AI", "表格", "Excel", "批量处理", "插件"]
+    },
+    {
+        "name": "Gigasheet",
+        "description": "面向超大数据集的在线表格工具，内置 AI 助手可分析上亿行数据",
+        "url": "https://www.gigasheet.com",
+        "category": "AI表格数据处理",
+        "subtype": "大数据表格",
+        "tags": ["AI", "表格", "大数据", "分析", "在线"]
+    },
+    {
+        "name": "万兴脑图",
+        "description": "万兴出品的 AI 思维导图工具，通过对话生成脑图并支持一键美化布局",
+        "url": "https://mm.edrawsoft.cn",
+        "category": "AI思维导图",
+        "subtype": "思维导图",
+        "tags": ["AI", "思维导图", "脑图", "万兴", "美化"]
+    },
+    {
+        "name": "EdrawMind",
+        "description": "亿图出品的 AI 思维导图软件，支持一键生成导图、文档转导图与演示模式",
+        "url": "https://www.edrawsoft.cn/edrawmind",
+        "category": "AI思维导图",
+        "subtype": "思维导图",
+        "tags": ["AI", "思维导图", "脑图", "演示", "亿图"]
+    },
+    {
+        "name": "Notion AI",
+        "description": "Notion 内置的 AI 助手，支持文档写作、总结、问答与知识库检索",
+        "url": "https://www.notion.so/product/ai",
+        "category": "AI文档工具",
+        "subtype": "知识库文档",
+        "tags": ["AI", "文档", "笔记", "知识库", "写作"]
+    },
+    {
+        "name": "腾讯ima",
+        "description": "腾讯推出的 AI 知识库工具，可导入文件、网页与公众号文章后进行精准问答",
+        "url": "https://ima.qq.com",
+        "category": "AI文档工具",
+        "subtype": "知识库",
+        "tags": ["AI", "文档", "知识库", "腾讯", "问答"]
+    },
+    {
+        "name": "WPS AI",
+        "description": "金山 WPS 内置的 AI 助手，覆盖文档写作、表格处理、PPT 生成与全文总结",
+        "url": "https://ai.wps.cn",
+        "category": "AI文档工具",
+        "subtype": "办公文档",
+        "tags": ["AI", "文档", "WPS", "办公", "写作"]
+    },
+    {
+        "name": "Get笔记",
+        "description": "AI 笔记工具，擅长录音转写与内容提炼，可将音频整理成结构化笔记",
+        "url": "https://www.biji.com",
+        "category": "AI文档工具",
+        "subtype": "AI 笔记",
+        "tags": ["AI", "笔记", "录音转写", "整理", "效率"]
+    },
+    {
+        "name": "Wordtune",
+        "description": "AI 写作与改写助手，可优化英文表达、调整语气并扩充或精简句子",
+        "url": "https://www.wordtune.com",
+        "category": "AI文档工具",
+        "subtype": "写作改写",
+        "tags": ["AI", "文档", "改写", "英文写作", "润色"]
+    },
+    {
+        "name": "飞书妙记",
+        "description": "飞书内置的智能会议工具，支持实时语音转文字、自动生成纪要与待办提取",
+        "url": "https://www.feishu.cn/product/minutes",
+        "category": "AI会议工具",
+        "subtype": "会议纪要",
+        "tags": ["AI", "会议", "纪要", "飞书", "转写"]
+    },
+    {
+        "name": "Fathom",
+        "description": "AI 会议记录工具，可自动加入视频会议并生成结构化纪要与行动项",
+        "url": "https://fathom.video",
+        "category": "AI会议工具",
+        "subtype": "会议记录",
+        "tags": ["AI", "会议", "纪要", "自动参会", "行动项"]
+    },
+    {
+        "name": "tl;dv",
+        "description": "AI 会议录制与摘要工具，支持时间戳标记、片段分享与多语言转录",
+        "url": "https://tldv.io",
+        "category": "AI会议工具",
+        "subtype": "会议记录",
+        "tags": ["AI", "会议", "录制", "摘要", "转录"]
+    },
+    {
+        "name": "Read AI",
+        "description": "AI 会议分析工具，提供会议摘要、参与度分析、情绪识别与跨会议洞察",
+        "url": "https://www.read.ai",
+        "category": "AI会议工具",
+        "subtype": "会议分析",
+        "tags": ["AI", "会议", "分析", "摘要", "参与度"]
+    },
+    {
+        "name": "Kickresume",
+        "description": "AI 简历与求职信生成工具，提供专业模板与内容智能优化",
+        "url": "https://www.kickresume.com",
+        "category": "AI招聘求职",
+        "subtype": "简历制作",
+        "tags": ["AI", "招聘", "简历", "求职信", "模板"]
+    },
+    {
+        "name": "Teal",
+        "description": "AI 求职管理平台，提供简历定制、职位追踪与面试准备的一体化工具",
+        "url": "https://www.tealhq.com",
+        "category": "AI招聘求职",
+        "subtype": "求职管理",
+        "tags": ["AI", "招聘", "简历", "求职追踪", "面试"]
+    },
+    {
+        "name": "Jobscan",
+        "description": "AI 简历优化工具，对比职位描述分析简历匹配度并给出改进建议",
+        "url": "https://www.jobscan.co",
+        "category": "AI招聘求职",
+        "subtype": "简历优化",
+        "tags": ["AI", "招聘", "简历", "匹配度", "优化"]
+    },
+    {
+        "name": "Final Round AI",
+        "description": "AI 面试助手，提供模拟面试、实时面试提示与面试复盘反馈",
+        "url": "https://www.finalroundai.com",
+        "category": "AI招聘求职",
+        "subtype": "面试辅助",
+        "tags": ["AI", "招聘", "面试", "模拟面试", "求职"]
+    },
+    {
+        "name": "Moka",
+        "description": "国内 AI 招聘管理系统，覆盖简历筛选、面试安排与人才库管理",
+        "url": "https://www.mokahr.com",
+        "category": "AI招聘求职",
+        "subtype": "招聘系统",
+        "tags": ["AI", "招聘", "简历筛选", "面试", "HR"]
+    },
+    {
+        "name": "HireVue",
+        "description": "AI 视频面试与人才评估平台，通过结构化面试与智能分析筛选候选人",
+        "url": "https://www.hirevue.com",
+        "category": "AI招聘求职",
+        "subtype": "视频面试",
+        "tags": ["AI", "招聘", "视频面试", "评估", "HR"]
+    },
+    {
+        "name": "Luminance",
+        "description": "法律领域 AI 平台，提供合同审查、尽职调查与案件材料分析",
+        "url": "https://www.luminance.com",
+        "category": "AI法律助手",
+        "subtype": "法律分析",
+        "tags": ["AI", "法律", "尽职调查", "合同", "分析"]
+    },
+    {
+        "name": "法大大",
+        "description": "国内电子合同与法律科技平台，结合 AI 提供合同起草、审查与签署服务",
+        "url": "https://www.fadada.com",
+        "category": "AI法律助手",
+        "subtype": "电子合同",
+        "tags": ["AI", "法律", "电子合同", "签署", "国内"]
+    },
+    {
+        "name": "幂律智能",
+        "description": "国内 AI 法律科技公司，提供合同智能审查与法务知识管理产品",
+        "url": "https://www.milvzn.com",
+        "category": "AI法律助手",
+        "subtype": "合同审查",
+        "tags": ["AI", "法律", "合同审查", "法务", "国内"]
+    },
+    {
+        "name": "沉浸式翻译",
+        "description": "浏览器翻译插件，支持双语对照阅读网页、PDF 与视频字幕",
+        "url": "https://immersivetranslate.com",
+        "category": "AI语言翻译",
+        "subtype": "网页翻译",
+        "tags": ["AI", "翻译", "浏览器插件", "双语对照", "PDF"]
+    },
+    {
+        "name": "DeepL 语音翻译",
+        "description": "DeepL 推出的实时语音翻译工具，支持会议与通话中的多语言即时翻译",
+        "url": "https://www.deepl.com/products/voice",
+        "category": "AI语言翻译",
+        "subtype": "语音翻译",
+        "tags": ["AI", "翻译", "语音", "实时", "会议"]
+    },
+    {
+        "name": "MemoQ",
+        "description": "专业计算机辅助翻译工具，面向译员与本地化团队提供翻译记忆与术语管理",
+        "url": "https://www.memoq.com",
+        "category": "AI语言翻译",
+        "subtype": "专业翻译",
+        "tags": ["AI", "翻译", "本地化", "术语", "专业"]
+    },
+    {
+        "name": "Raycast AI",
+        "description": "macOS 上的效率启动器，内置 AI 助手，可快速调用模型完成写作、总结与命令",
+        "url": "https://www.raycast.com/pro",
+        "category": "AI效率提升",
+        "subtype": "效率启动器",
+        "tags": ["AI", "效率", "启动器", "macOS", "快捷键"]
+    },
+    {
+        "name": "Arc Max",
+        "description": "Arc 浏览器内置的 AI 功能，提供网页摘要、标签整理与智能搜索",
+        "url": "https://arc.net",
+        "category": "AI效率提升",
+        "subtype": "浏览器",
+        "tags": ["AI", "效率", "浏览器", "摘要", "整理"]
+    },
+    {
+        "name": "Tana",
+        "description": "AI 原生的知识管理工具，用结构化节点连接笔记、任务与项目",
+        "url": "https://tana.inc",
+        "category": "AI效率提升",
+        "subtype": "知识管理",
+        "tags": ["AI", "效率", "知识管理", "笔记", "结构化"]
+    },
+    {
+        "name": "Sunsama",
+        "description": "AI 日程规划工具，自动整理任务、安排专注时段并与日历同步",
+        "url": "https://www.sunsama.com",
+        "category": "AI效率提升",
+        "subtype": "时间管理",
+        "tags": ["AI", "效率", "时间管理", "日历", "专注"]
+    },
+    {
+        "name": "Superhuman",
+        "description": "AI 邮件客户端，提供快速收发、智能分类、自动回复与邮件摘要",
+        "url": "https://superhuman.com",
+        "category": "AI效率提升",
+        "subtype": "邮件效率",
+        "tags": ["AI", "效率", "邮件", "摘要", "自动回复"]
+    },
+    {
+        "name": "Windsor",
+        "description": "AI 视频个性化平台，可批量生成带个性化信息的销售与客户沟通视频",
+        "url": "https://www.windsor.io",
+        "category": "AI效率提升",
+        "subtype": "沟通效率",
+        "tags": ["AI", "效率", "视频", "销售", "个性化"]
+    },
+    {
+        "name": "Motion",
+        "description": "AI 日程与任务管理工具，自动为任务安排时间并动态调整每日计划",
+        "url": "https://www.usemotion.com",
+        "category": "AI效率提升",
+        "subtype": "时间管理",
+        "tags": ["AI", "效率", "任务管理", "日历", "自动排程"]
+    },
+    {
+        "name": "Veo",
+        "description": "谷歌推出的 AI 视频生成模型，画质与物理一致性出色，可通过 AI Studio 体验",
+        "url": "https://aistudio.google.com",
+        "category": "AI视频工具",
+        "subtype": "视频生成",
+        "tags": ["AI", "视频生成", "谷歌", "Veo", "高质量"]
+    },
+    {
+        "name": "可灵AI",
+        "description": "快手推出的 AI 视频生成工具，支持文生视频、图生视频与特效字幕，适合短视频创作",
+        "url": "https://app.klingai.com",
+        "category": "AI视频工具",
+        "subtype": "视频生成",
+        "tags": ["AI", "视频生成", "快手", "图生视频", "短视频"]
+    },
+    {
+        "name": "海螺AI",
+        "description": "MiniMax 旗下的 AI 视频生成工具，画面质感与动态表现稳定",
+        "url": "https://hailuoai.video",
+        "category": "AI视频工具",
+        "subtype": "视频生成",
+        "tags": ["AI", "视频生成", "MiniMax", "文生视频"]
+    },
+    {
+        "name": "Vidu",
+        "description": "生数科技推出的 AI 视频生成模型，擅长多主体一致性与动漫风格视频",
+        "url": "https://www.vidu.cn",
+        "category": "AI视频工具",
+        "subtype": "视频生成",
+        "tags": ["AI", "视频生成", "一致性", "动漫", "文生视频"]
+    },
+    {
+        "name": "即梦视频",
+        "description": "字节跳动即梦平台的视频生成能力，支持文生视频与图生视频，中文理解好",
+        "url": "https://jimeng.jianying.com/ai-video",
+        "category": "AI视频工具",
+        "subtype": "视频生成",
+        "tags": ["AI", "视频生成", "字节跳动", "中文", "图生视频"]
+    },
+    {
+        "name": "Submagic",
+        "description": "AI 短视频包装工具，自动添加字幕、表情符号与转场，提升观看留存",
+        "url": "https://www.submagic.co",
+        "category": "AI视频工具",
+        "subtype": "字幕包装",
+        "tags": ["AI", "视频", "字幕", "包装", "短视频"]
+    },
+    {
+        "name": "Kling 3D",
+        "description": "快手可灵生态下的三维资产生成工具，可从图片与文字生成 3D 模型",
+        "url": "https://klingai.com",
+        "category": "AI 3D模型生成",
+        "subtype": "3D 生成",
+        "tags": ["AI", "3D", "模型生成", "快手"]
+    },
+    {
+        "name": "Suno",
+        "description": "AI 音乐生成平台，输入歌词或描述即可生成带人声的完整歌曲",
+        "url": "https://suno.com",
+        "category": "AI音频工具",
+        "subtype": "音乐生成",
+        "tags": ["AI", "音乐", "歌曲生成", "人声", "创作"]
+    },
+    {
+        "name": "MiniMax Audio",
+        "description": "MiniMax 旗下的语音合成平台，提供多音色配音、声音克隆与语音设计",
+        "url": "https://www.minimaxi.com/audio",
+        "category": "AI音频工具",
+        "subtype": "语音合成",
+        "tags": ["AI", "音频", "语音合成", "声音克隆", "配音"]
+    },
+    {
+        "name": "Fish Audio",
+        "description": "开源语音合成与声音克隆平台，支持多语言配音与自定义音色训练",
+        "url": "https://fish.audio",
+        "category": "AI音频工具",
+        "subtype": "语音合成",
+        "tags": ["AI", "音频", "语音合成", "声音克隆", "开源"]
+    },
+    {
+        "name": "Auphonic",
+        "description": "AI 音频后期工具，自动完成响度均衡、降噪与剪辑，适合播客制作",
+        "url": "https://auphonic.com",
+        "category": "AI音频工具",
+        "subtype": "音频修复",
+        "tags": ["AI", "音频", "后期", "播客", "响度"]
+    },
+    {
+        "name": "Lovable",
+        "description": "AI 全栈应用生成平台，用自然语言描述即可生成可部署的完整网站与应用",
+        "url": "https://lovable.dev",
+        "category": "AI智能体",
+        "subtype": "应用生成",
+        "tags": ["AI", "Agent", "全栈", "建站", "编程"]
+    },
+    {
+        "name": "Claude Code",
+        "description": "Anthropic 推出的终端编程智能体，可理解代码库、执行命令并完成复杂开发任务",
+        "url": "https://claude.com/product/claude-code",
+        "category": "AI智能体",
+        "subtype": "编程智能体",
+        "tags": ["AI", "Agent", "编程", "终端", "代码"]
+    },
+    {
+        "name": "Codex",
+        "description": "OpenAI 推出的编程智能体，可在云端并行处理代码编写、调试与审查任务",
+        "url": "https://openai.com/codex",
+        "category": "AI智能体",
+        "subtype": "编程智能体",
+        "tags": ["AI", "Agent", "编程", "云端", "代码"]
+    },
+    {
+        "name": "Gemini CLI",
+        "description": "谷歌推出的开源终端 AI 智能体，可调用 Gemini 模型完成编码与命令任务",
+        "url": "https://github.com/google-gemini/gemini-cli",
+        "category": "AI智能体",
+        "subtype": "编程智能体",
+        "tags": ["AI", "Agent", "编程", "终端", "开源"]
+    },
+    {
+        "name": "扣子空间",
+        "description": "扣子推出的通用智能体工作台，可自主规划任务并调用工具完成复杂工作",
+        "url": "https://space.coze.cn",
+        "category": "AI智能体",
+        "subtype": "通用智能体",
+        "tags": ["AI", "Agent", "智能体", "任务规划", "字节跳动"]
+    },
+    {
+        "name": "FastGPT",
+        "description": "开源的 AI 知识库问答系统，可快速搭建企业级 RAG 应用与客服机器人",
+        "url": "https://fastgpt.in",
+        "category": "AI智能体",
+        "subtype": "知识库智能体",
+        "tags": ["AI", "Agent", "知识库", "RAG", "开源"]
+    },
+    {
+        "name": "RagFlow",
+        "description": "开源的 RAG 引擎，擅长复杂文档解析与深度知识检索问答",
+        "url": "https://ragflow.io",
+        "category": "AI智能体",
+        "subtype": "知识库智能体",
+        "tags": ["AI", "Agent", "RAG", "文档解析", "开源"]
+    },
+    {
+        "name": "Browser Use",
+        "description": "开源的浏览器自动化智能体，让 AI 能够像人一样操作网页完成任务",
+        "url": "https://browser-use.com",
+        "category": "AI智能体",
+        "subtype": "浏览器智能体",
+        "tags": ["AI", "Agent", "浏览器", "自动化", "开源"]
+    },
+    {
+        "name": "Stagehand",
+        "description": "面向 AI 的浏览器自动化框架，提供简洁的网页操作接口与可控性",
+        "url": "https://www.stagehand.dev",
+        "category": "AI智能体",
+        "subtype": "浏览器智能体",
+        "tags": ["AI", "Agent", "浏览器", "自动化", "框架"]
+    },
+    {
+        "name": "Skyvern",
+        "description": "开源的浏览器自动化工具，用大模型理解页面并完成跨网站流程操作",
+        "url": "https://www.skyvern.com",
+        "category": "AI智能体",
+        "subtype": "浏览器智能体",
+        "tags": ["AI", "Agent", "浏览器", "自动化", "开源"]
+    },
+    {
+        "name": "MCP Servers",
+        "description": "Model Context Protocol 官方服务器集合，为 AI 模型提供标准化的工具与数据接入",
+        "url": "https://github.com/modelcontextprotocol/servers",
+        "category": "插件与Skills",
+        "subtype": "MCP",
+        "tags": ["AI", "MCP", "插件", "工具", "开源"]
+    },
+    {
+        "name": "Smithery",
+        "description": "MCP 服务器发现与安装平台，可一键为 AI 客户端扩展工具能力",
+        "url": "https://smithery.ai",
+        "category": "插件与Skills",
+        "subtype": "MCP",
+        "tags": ["AI", "MCP", "插件", "工具", "市场"]
+    },
+    {
+        "name": "Glama",
+        "description": "MCP 服务器目录与托管平台，收录大量可直接使用的工具扩展",
+        "url": "https://glama.ai",
+        "category": "插件与Skills",
+        "subtype": "MCP",
+        "tags": ["AI", "MCP", "插件", "目录", "工具"]
+    },
+    {
+        "name": "Cursor Directory",
+        "description": "Cursor 社区插件与规则目录，可一键安装各类扩展与代码规范",
+        "url": "https://cursor.directory",
+        "category": "插件与Skills",
+        "subtype": "编辑器插件",
+        "tags": ["AI", "插件", "Cursor", "规则", "编程"]
+    },
+    {
+        "name": "WebChatGPT",
+        "description": "浏览器插件，让 ChatGPT 能够联网搜索并获取实时信息",
+        "url": "https://tools.zmo.ai/webchatgpt",
+        "category": "插件与Skills",
+        "subtype": "浏览器插件",
+        "tags": ["AI", "插件", "联网", "ChatGPT", "浏览器"]
+    },
+    {
+        "name": "Sider",
+        "description": "浏览器侧边栏 AI 助手，集成多个模型，支持阅读、写作与图像处理",
+        "url": "https://sider.ai",
+        "category": "插件与Skills",
+        "subtype": "浏览器插件",
+        "tags": ["AI", "插件", "浏览器", "侧边栏", "助手"]
+    },
+    {
+        "name": "阿里云百炼",
+        "description": "阿里云推出的大模型服务平台，提供模型调用、微调与智能体编排能力",
+        "url": "https://bailian.console.aliyun.com",
+        "category": "AI开发平台",
+        "subtype": "模型服务",
+        "tags": ["AI", "开发", "阿里云", "大模型", "API"]
+    },
+    {
+        "name": "硅基流动",
+        "description": "国内 AI 模型 API 平台，聚合多种开源模型，提供高速推理服务",
+        "url": "https://siliconflow.cn",
+        "category": "AI开发平台",
+        "subtype": "模型 API",
+        "tags": ["AI", "开发", "API", "开源模型", "推理"]
+    },
+    {
+        "name": "火山方舟",
+        "description": "字节跳动火山引擎推出的大模型服务平台，提供模型调用与精调能力",
+        "url": "https://www.volcengine.com/product/ark",
+        "category": "AI开发平台",
+        "subtype": "模型服务",
+        "tags": ["AI", "开发", "火山引擎", "大模型", "API"]
+    },
+    {
+        "name": "Weights & Biases",
+        "description": "机器学习实验追踪与模型管理平台，训练过程可视化与团队协作常用",
+        "url": "https://wandb.ai",
+        "category": "AI训练模型",
+        "subtype": "实验追踪",
+        "tags": ["AI", "训练", "实验追踪", "机器学习", "可视化"]
+    },
+    {
+        "name": "Unsloth",
+        "description": "开源的大模型微调工具，可大幅降低显存占用并加快微调速度",
+        "url": "https://unsloth.ai",
+        "category": "AI训练模型",
+        "subtype": "微调",
+        "tags": ["AI", "训练", "微调", "开源", "高效"]
+    },
+    {
+        "name": "LLaMA Factory",
+        "description": "开源的大模型微调框架，支持多种主流模型的指令微调与强化学习",
+        "url": "https://github.com/hiyouga/LLaMA-Factory",
+        "category": "AI训练模型",
+        "subtype": "微调",
+        "tags": ["AI", "训练", "微调", "开源", "框架"]
+    },
+    {
+        "name": "Axolotl",
+        "description": "开源的大模型微调工具，支持多种训练方法与分布式训练配置",
+        "url": "https://github.com/axolotl-ai-cloud/axolotl",
+        "category": "AI训练模型",
+        "subtype": "微调",
+        "tags": ["AI", "训练", "微调", "开源", "分布式"]
+    },
+    {
+        "name": "Comet",
+        "description": "机器学习实验管理平台，提供实验追踪、模型对比与生产监控",
+        "url": "https://www.comet.com",
+        "category": "AI训练模型",
+        "subtype": "实验追踪",
+        "tags": ["AI", "训练", "实验追踪", "监控", "机器学习"]
+    },
+    {
+        "name": "Colab",
+        "description": "谷歌提供的云端笔记本服务，免费提供 GPU，适合模型训练与实验",
+        "url": "https://colab.research.google.com",
+        "category": "AI训练模型",
+        "subtype": "训练环境",
+        "tags": ["AI", "训练", "GPU", "笔记本", "谷歌"]
+    },
+    {
+        "name": "RunPod",
+        "description": "GPU 云算力平台，提供按需租用的显卡实例与模型部署服务",
+        "url": "https://www.runpod.io",
+        "category": "AI训练模型",
+        "subtype": "算力",
+        "tags": ["AI", "训练", "GPU", "算力", "云服务"]
+    },
+    {
+        "name": "Artificial Analysis",
+        "description": "大模型评测平台，提供模型能力、速度与价格的多维度对比与排行榜",
+        "url": "https://artificialanalysis.ai",
+        "category": "AI模型评测",
+        "subtype": "模型排行",
+        "tags": ["AI", "评测", "排行榜", "大模型", "对比"]
+    },
+    {
+        "name": "Open LLM Leaderboard",
+        "description": "Hugging Face 维护的开源大模型评测榜单，基于多项基准测试对模型打分",
+        "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
+        "category": "AI模型评测",
+        "subtype": "模型排行",
+        "tags": ["AI", "评测", "排行榜", "开源模型", "基准测试"]
+    },
+    {
+        "name": "Vellum",
+        "description": "大模型评测与对比平台，可系统化测试提示词与模型的实际表现",
+        "url": "https://www.vellum.ai",
+        "category": "AI模型评测",
+        "subtype": "评测工具",
+        "tags": ["AI", "评测", "提示词", "模型对比", "测试"]
+    },
+    {
+        "name": "Promptfoo",
+        "description": "开源的大模型评测与红队测试工具，可批量测试提示词与模型输出质量",
+        "url": "https://www.promptfoo.dev",
+        "category": "AI模型评测",
+        "subtype": "评测工具",
+        "tags": ["AI", "评测", "提示词", "开源", "测试"]
+    },
+    {
+        "name": "Scale AI",
+        "description": "AI 数据与评测平台，为大模型提供高质量标注数据与人类反馈评估",
+        "url": "https://scale.com",
+        "category": "AI模型评测",
+        "subtype": "数据与评测",
+        "tags": ["AI", "评测", "数据标注", "RLHF", "企业"]
+    },
+    {
+        "name": "Hive AI",
+        "description": "AI 内容检测平台，支持图像、视频与文本的 AI 生成识别与内容审核",
+        "url": "https://thehive.ai",
+        "category": "AI内容检测",
+        "subtype": "多模态检测",
+        "tags": ["AI", "检测", "图像", "视频", "审核"]
+    },
+    {
+        "name": "知网AIGC检测",
+        "description": "中国知网推出的学术论文 AI 生成内容检测服务，用于学位论文与投稿审查",
+        "url": "https://aigc.cnki.net",
+        "category": "AI内容检测",
+        "subtype": "学术检测",
+        "tags": ["AI", "检测", "AIGC", "学术", "论文"]
+    },
+    {
+        "name": "Prompts.chat",
+        "description": "开源的提示词库，收录大量可直接复用的 AI 指令模板",
+        "url": "https://prompts.chat",
+        "category": "AI提示指令",
+        "subtype": "提示词库",
+        "tags": ["AI", "提示词", "Prompt", "开源", "模板"]
+    },
+    {
+        "name": "Anthropic 提示词库",
+        "description": "Anthropic 官方提示词库，提供面向 Claude 的高质量指令示例与最佳实践",
+        "url": "https://docs.anthropic.com/en/resources/prompt-library/library",
+        "category": "AI提示指令",
+        "subtype": "官方提示词库",
+        "tags": ["AI", "提示词", "Prompt", "Claude", "官方"]
+    },
+    {
+        "name": "OpenAI Prompt Examples",
+        "description": "OpenAI 官方提示词示例库，涵盖各类任务的指令写法与参考",
+        "url": "https://platform.openai.com/docs/examples",
+        "category": "AI提示指令",
+        "subtype": "官方提示词库",
+        "tags": ["AI", "提示词", "Prompt", "OpenAI", "官方"]
+    },
+    {
+        "name": "Learning Prompt",
+        "description": "中文提示词教程网站，系统讲解各类 AI 指令的写法与技巧",
+        "url": "https://learningprompt.wiki",
+        "category": "AI提示指令",
+        "subtype": "提示词教程",
+        "tags": ["AI", "提示词", "Prompt", "教程", "中文"]
+    },
+    {
+        "name": "WaytoAGI",
+        "description": "中文 AI 知识社区，汇集教程、工具测评与提示词等学习资源",
+        "url": "https://www.waytoagi.com",
+        "category": "AI学习网站",
+        "subtype": "AI 社区",
+        "tags": ["AI", "学习", "社区", "教程", "中文"]
+    },
+    {
+        "name": "LearnPrompt",
+        "description": "面向中文用户的 AI 提示词学习平台，提供体系化课程与实战案例",
+        "url": "https://www.learnprompt.pro",
+        "category": "AI学习网站",
+        "subtype": "提示词课程",
+        "tags": ["AI", "学习", "提示词", "课程", "中文"]
+    },
+    {
+        "name": "动手学深度学习",
+        "description": "李沐团队出品的中文深度学习教材与配套课程，含可运行的代码案例",
+        "url": "https://zh.d2l.ai",
+        "category": "AI学习网站",
+        "subtype": "教材课程",
+        "tags": ["AI", "学习", "深度学习", "李沐", "中文"]
+    },
+    {
+        "name": "Hugging Face Learn",
+        "description": "Hugging Face 官方学习平台，提供 Transformer、微调与智能体等免费课程",
+        "url": "https://huggingface.co/learn",
+        "category": "AI学习网站",
+        "subtype": "课程平台",
+        "tags": ["AI", "学习", "课程", "开源", "模型"]
+    },
+    {
+        "name": "Datawhale",
+        "description": "国内开源学习社区，提供机器学习与大模型相关的组队学习与教程",
+        "url": "https://www.datawhale.cn",
+        "category": "AI学习网站",
+        "subtype": "学习社区",
+        "tags": ["AI", "学习", "社区", "开源", "中文"]
+    },
+    {
+        "name": "飞书AI知识库",
+        "description": "飞书提供的 AI 知识管理能力，可搭建团队共享的 AI 学习与问答空间",
+        "url": "https://www.feishu.cn/product/wiki",
+        "category": "AI学习网站",
+        "subtype": "知识库",
+        "tags": ["AI", "学习", "知识库", "飞书", "团队"]
+    },
+    {
+        "name": "Midjourney 教程",
+        "description": "Midjourney 官方文档与教程，讲解提示词写法与各类参数用法",
+        "url": "https://docs.midjourney.com",
+        "category": "AI学习网站",
+        "subtype": "工具教程",
+        "tags": ["AI", "学习", "Midjourney", "提示词", "教程"]
+    },
+    {
+        "name": "Grok",
+        "description": "xAI 推出的 AI 助手，深度整合 X 平台实时信息，擅长获取最新资讯",
+        "url": "https://grok.com",
+        "category": "AI搜索引擎",
+        "subtype": "对话搜索",
+        "tags": ["AI", "搜索", "xAI", "实时资讯", "对话"]
+    },
+    {
+        "name": "Felo",
+        "description": "AI 搜索引擎，支持多语言搜索、思维导图整理与 PPT 生成",
+        "url": "https://felo.ai",
+        "category": "AI搜索引擎",
+        "subtype": "对话搜索",
+        "tags": ["AI", "搜索", "多语言", "思维导图", "PPT"]
+    },
+    {
+        "name": "夸克AI",
+        "description": "阿里夸克推出的 AI 搜索，提供智能问答、网盘与学习搜索能力",
+        "url": "https://www.quark.cn",
+        "category": "AI搜索引擎",
+        "subtype": "AI 搜索",
+        "tags": ["AI", "搜索", "夸克", "阿里", "问答"]
+    },
+    {
+        "name": "Kimi",
+        "description": "月之暗面推出的 AI 助手，以超长上下文与联网搜索见长，适合长文档与研究",
+        "url": "https://kimi.com",
+        "category": "AI搜索引擎",
+        "subtype": "AI 搜索",
+        "tags": ["AI", "搜索", "长文本", "月之暗面", "研究"]
+    },
+    {
+        "name": "Coze 变现",
+        "description": "基于扣子智能体的变现玩法，可通过搭建 Bot 与工作流提供代建与咨询服务",
+        "url": "https://www.coze.cn/home",
+        "category": "AI副业工具",
+        "subtype": "智能体变现",
+        "tags": ["AI", "副业", "智能体", "变现", "代建"]
+    },
+    {
+        "name": "Upwork AI",
+        "description": "全球自由职业平台，大量 AI 相关的写作、设计、编程与咨询类远程项目",
+        "url": "https://www.upwork.com",
+        "category": "AI副业工具",
+        "subtype": "接单平台",
+        "tags": ["AI", "副业", "接单", "自由职业", "远程"]
+    },
+    {
+        "name": "Fiverr AI",
+        "description": "自由职业服务平台，可发布 AI 相关的图像、视频、配音与建站服务",
+        "url": "https://www.fiverr.com",
+        "category": "AI副业工具",
+        "subtype": "接单平台",
+        "tags": ["AI", "副业", "接单", "自由职业", "服务"]
     }
 
     ];

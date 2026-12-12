@@ -5,7 +5,7 @@
   "description": "爱搜导航站，接入阿里云 DashScope qwen3.5-plus，部署到 Vercel",
   "scripts": {
     "dev": "node server.js",
-    "check": "node --check server.js && node --check app.js && node --check config.js"
+    "check": "node --check server.js && node --check app.js && node --check config.js && node --check i18n.js && node --check i18n-catalog.js && node --check hot-tools.js && node scripts/check-i18n.js && node scripts/check-hot-tools.js"
   },
   "dependencies": {}
 }

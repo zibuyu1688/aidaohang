@@ -12,7 +12,7 @@
         </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>分类导航 - 爱搜 AISearch</title>
+    <title data-i18n="meta.titleCategories">分类导航 - 爱搜 AISearch</title>
     <style>
         * {
             margin: 0;
@@ -209,41 +209,43 @@
 </head>
 <body>
     <div class="header">
-        <h1>📁 分类导航</h1>
-        <p>按类别快速找到你需要的网站</p>
+        <h1 data-i18n="cat.title">📁 分类导航</h1>
+        <p data-i18n="cat.subtitle">按类别快速找到你需要的网站</p>
     </div>
     
     <div class="container">
         <!-- AI工具分类 -->
         <div class="ai-categories">
-            <h2 class="section-title">🤖 AI工具专区 <span class="ai-badge">HOT</span></h2>
+            <h2 class="section-title"><span data-i18n="cat.aiSection">🤖 AI工具专区</span> <span class="ai-badge" data-i18n="cat.hot">HOT</span></h2>
             <div class="categories-grid" id="aiCategories"></div>
         </div>
         
         <!-- 跨境电商分类 -->
         <div class="crossborder-categories" id="跨境">
-            <h2 class="section-title">🚀 跨境电商专区 <span class="ai-badge">NEW</span></h2>
+            <h2 class="section-title"><span data-i18n="cat.crossSection">🚀 跨境电商专区</span> <span class="ai-badge" data-i18n="cat.new">NEW</span></h2>
             <div class="categories-grid" id="crossborderCategories"></div>
         </div>
         
         <!-- 设计师工具分类 -->
         <div class="designer-categories" id="设计">
-            <h2 class="section-title">🎨 设计师工具箱</h2>
+            <h2 class="section-title" data-i18n="cat.designSection">🎨 设计师工具箱</h2>
             <div class="categories-grid" id="designerCategories"></div>
         </div>
         
         <!-- 其他分类 -->
         <div class="other-categories">
-            <h2 class="section-title">🌐 常用工具</h2>
+            <h2 class="section-title" data-i18n="cat.otherSection">🌐 常用工具</h2>
             <div class="categories-grid" id="otherCategories"></div>
         </div>
     </div>
     
     <div class="back-link">
-        <a href="/">🏠 返回首页</a>
-        <a href="/all-sites.html" class="back-link-secondary">🌟 浏览所有网站</a>
+        <a href="/" data-i18n="cat.back">🏠 返回首页</a>
+        <a href="/all-sites.html" class="back-link-secondary" data-i18n="cat.browseAll">🌟 浏览所有网站</a>
     </div>
     
+    <script src="i18n.js"></script>
+    <script src="i18n-catalog.js"></script>
     <script src="websites.js"></script>
     <script>
         // 分类图标映射
@@ -393,11 +395,29 @@
         }
         
         // 渲染分类卡片
+        function categoryLabel(name) {
+            if (window.AisouI18n && typeof AisouI18n.catalogName === 'function') {
+                return AisouI18n.catalogName(name);
+            }
+            return name;
+        }
+
+        function categoryBlurb(name) {
+            const translated = window.AisouI18n && typeof AisouI18n.catalogDesc === 'function'
+                ? AisouI18n.catalogDesc(name)
+                : '';
+            return translated || categoryDescriptions[name] || t('cat.fallbackDesc');
+        }
+
         function renderCategories() {
             const aiContainer = document.getElementById('aiCategories');
             const crossborderContainer = document.getElementById('crossborderCategories');
             const designerContainer = document.getElementById('designerCategories');
             const otherContainer = document.getElementById('otherCategories');
+            aiContainer.innerHTML = '';
+            crossborderContainer.innerHTML = '';
+            designerContainer.innerHTML = '';
+            otherContainer.innerHTML = '';
             
             Object.keys(categoryCounts).sort().forEach(category => {
                 const card = createCategoryCard(category, categoryCounts[category]);
@@ -428,7 +448,7 @@
             const subtypeHtml = topSubtypes.length
                 ? `
                     <div class="category-subtypes">
-                        <div class="subtype-title">高频子类型</div>
+                        <div class="subtype-title">${escapeHtml(t('cat.subtypeTitle'))}</div>
                         <div class="subtype-list">
                             ${topSubtypes.map(([name, subtypeCount]) => `
                                 <button class="subtype-tag" type="button" data-subtype="${escapeHtml(name)}">
@@ -440,8 +460,8 @@
                 `
                 : `
                     <div class="category-subtypes">
-                        <div class="subtype-title">高频子类型</div>
-                        <div class="subtype-empty">该分类正在持续细分中</div>
+                        <div class="subtype-title">${escapeHtml(t('cat.subtypeTitle'))}</div>
+                        <div class="subtype-empty">${escapeHtml(t('cat.subtypeEmpty'))}</div>
                     </div>
                 `;
             
@@ -449,11 +469,11 @@
                 <div class="category-header">
                     <span class="category-icon">${categoryIcons[category] || '📌'}</span>
                     <div>
-                        <span class="category-name">${category}</span>
+                        <span class="category-name">${escapeHtml(categoryLabel(category))}</span>
                         <span class="category-count">${count}</span>
                     </div>
                 </div>
-                <div class="category-desc">${categoryDescriptions[category] || '精选优质网站推荐'}</div>
+                <div class="category-desc">${escapeHtml(categoryBlurb(category))}</div>
                 <div class="category-tags">
                     ${examples.map(name => `<span class="tag">${escapeHtml(name)}</span>`).join('')}
                 </div>
@@ -477,6 +497,7 @@
         
         // 初始化
         renderCategories();
+        document.addEventListener('aisou:lang', renderCategories);
         
         // 在控制台输出统计
         console.log('=== 分类统计 ===');

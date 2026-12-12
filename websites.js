@@ -38296,7 +38296,7 @@ const websitesDatabase = [
         }
     ];
 
-// 热门推荐
+// 旧的固定热门列表。首页展示已改由 hot-tools.js 按周轮换，见 docs/hot-tools.md。
 const hotWebsites = [
     "https://chat.deepseek.com",
     "https://chat.openai.com",
@@ -38308,7 +38308,9 @@ const hotWebsites = [
     "https://www.bing.com"
 ];
 
-module.exports = {
-    websitesDatabase,
-    hotWebsites
-};
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        websitesDatabase,
+        hotWebsites
+    };
+}

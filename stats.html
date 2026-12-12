@@ -12,7 +12,7 @@
         </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>网站统计 - 爱搜 AISearch</title>
+    <title data-i18n="meta.titleStats">网站统计 - 爱搜 AISearch</title>
     <style>
         * {
             margin: 0;
@@ -153,47 +153,50 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>📊 网站统计</h1>
-            <p>AI导航收录的优质网站数据</p>
+            <h1 data-i18n="stats.title">📊 网站统计</h1>
+            <p data-i18n="stats.subtitle">AI导航收录的优质网站数据</p>
         </div>
         
         <div class="stats-grid">
             <div class="stat-card">
-                <h2>总网站数</h2>
+                <h2 data-i18n="stats.total">总网站数</h2>
                 <div class="number" id="totalCount">0</div>
-                <div class="label">个精选网站</div>
+                <div class="label" data-i18n="stats.totalLabel">个精选网站</div>
             </div>
             
             <div class="stat-card">
-                <h2>分类数量</h2>
+                <h2 data-i18n="stats.categories">分类数量</h2>
                 <div class="number" id="categoryCount">0</div>
-                <div class="label">个主要分类</div>
+                <div class="label" data-i18n="stats.categoriesLabel">个主要分类</div>
             </div>
             
             <div class="stat-card">
-                <h2>热门推荐</h2>
+                <h2 data-i18n="stats.hot">热门推荐</h2>
                 <div class="number" id="hotCount">0</div>
-                <div class="label">个首页展示</div>
+                <div class="label" data-i18n="stats.hotLabel">个首页展示</div>
             </div>
             
             <div class="stat-card">
-                <h2>最大分类</h2>
+                <h2 data-i18n="stats.max">最大分类</h2>
                 <div class="number" id="maxCategory">-</div>
                 <div class="label" id="maxCategoryLabel">加载中...</div>
             </div>
         </div>
         
         <div class="category-list">
-            <h2>📁 分类详情</h2>
+            <h2 data-i18n="stats.details">📁 分类详情</h2>
             <div id="categoryDetails"></div>
         </div>
         
         <div class="back-link">
-            <a href="/" class="back-btn">🏠 返回首页</a>
+            <a href="/" class="back-btn" data-i18n="stats.back">🏠 返回首页</a>
         </div>
     </div>
     
+    <script src="i18n.js"></script>
+    <script src="i18n-catalog.js"></script>
     <script src="websites.js"></script>
+    <script src="hot-tools.js"></script>
     <script>
         // 统计数据
         const totalCount = websitesDatabase.length;
@@ -208,7 +211,9 @@
         });
         
         const categoryCount = Object.keys(categories).length;
-        const hotCount = hotWebsites.length;
+        const hotCount = typeof getWeeklyHotTools === 'function'
+            ? getWeeklyHotTools().length
+            : hotWebsites.length;
         
         // 找出最大分类
         let maxCat = '';
@@ -220,25 +225,43 @@
             }
         }
         
-        // 显示统计数据
-        document.getElementById('totalCount').textContent = totalCount;
-        document.getElementById('categoryCount').textContent = categoryCount;
-        document.getElementById('hotCount').textContent = hotCount;
-        document.getElementById('maxCategory').textContent = maxCount;
-        document.getElementById('maxCategoryLabel').textContent = `${maxCat}分类`;
-        
-        // 显示分类详情（按数量排序）
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function catalogLabel(name) {
+            if (window.AisouI18n && typeof AisouI18n.catalogName === 'function') {
+                return AisouI18n.catalogName(name);
+            }
+            return name;
+        }
+
         const sortedCategories = Object.entries(categories)
             .sort((a, b) => b[1] - a[1]);
-        
-        const detailsHtml = sortedCategories.map(([cat, count]) => `
+
+        function renderStats() {
+            document.getElementById('totalCount').textContent = totalCount;
+            document.getElementById('categoryCount').textContent = categoryCount;
+            document.getElementById('hotCount').textContent = hotCount;
+            document.getElementById('maxCategory').textContent = maxCount;
+            document.getElementById('maxCategoryLabel').textContent = t('stats.maxLabel', {
+                name: catalogLabel(maxCat)
+            });
+
+            document.getElementById('categoryDetails').innerHTML = sortedCategories.map(([cat, count]) => `
             <div class="category-item">
-                <span class="category-name">${cat}</span>
-                <span class="category-count">${count} 个</span>
+                <span class="category-name">${escapeHtml(catalogLabel(cat))}</span>
+                <span class="category-count">${escapeHtml(t('stats.itemCount', { n: count }))}</span>
             </div>
         `).join('');
-        
-        document.getElementById('categoryDetails').innerHTML = detailsHtml;
+        }
+
+        renderStats();
+        document.addEventListener('aisou:lang', renderStats);
         
         // 在控制台输出详细信息
         console.log('=== 网站数据统计 ===');

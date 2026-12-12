@@ -12,7 +12,7 @@
         </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>快速配置 - AI导航</title>
+    <title data-i18n="meta.titleSetup">快速配置 - AI导航</title>
     <style>
         * {
             margin: 0;
@@ -117,23 +117,23 @@
 </head>
 <body>
     <div class="container">
-    <h1>🚀 快速开始</h1>
-    <p class="subtitle">当前版本由服务端环境变量统一管理 API，无需在浏览器手动配置密钥</p>
+    <h1 data-i18n="setup.title">🚀 快速开始</h1>
+    <p class="subtitle" data-i18n="setup.subtitle">当前版本由服务端环境变量统一管理 API，无需在浏览器手动配置密钥</p>
         
         <div class="step">
-            <h3>📋 步骤1: 服务端已接管密钥</h3>
-            <p>DeepSeek API Key 不会再显示在页面中，也不会保存到浏览器本地。</p>
-            <div class="api-key" id="apiKeyDisplay">server-managed</div>
+            <h3 data-i18n="setup.step1">📋 步骤1: 服务端已接管密钥</h3>
+            <p data-i18n="setup.step1body">DeepSeek API Key 不会再显示在页面中，也不会保存到浏览器本地。</p>
+            <div class="api-key" id="apiKeyDisplay" data-i18n="setup.serverManaged">由服务器管理</div>
         </div>
         
         <div class="step">
-            <h3>🎉 步骤2: 开始使用</h3>
-            <p>配置完成后，点击下方按钮开始使用：</p>
-            <button onclick="goToHomepage()">🏠 进入首页</button>
-            <button onclick="testSearch()">🧪 测试搜索</button>
+            <h3 data-i18n="setup.step2">🎉 步骤2: 开始使用</h3>
+            <p data-i18n="setup.step2body">配置完成后，点击下方按钮开始使用：</p>
+            <button type="button" onclick="goToHomepage()" data-i18n="setup.goHome">🏠 进入首页</button>
+            <button type="button" onclick="testSearch()" data-i18n="setup.test">🧪 测试搜索</button>
         </div>
         
-        <div class="note">
+        <div class="note" data-i18n-html="setup.note">
             💡 <strong>提示：</strong>
             <br>• API Key 现在只保存在服务端环境变量中
             <br>• 浏览器端不会保存也不会显示任何真实密钥
@@ -141,6 +141,7 @@
         </div>
     </div>
     
+    <script src="i18n.js"></script>
     <script>
         function goToHomepage() {
             window.location.href = '/';

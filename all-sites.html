@@ -12,7 +12,7 @@
         </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>快速访问 - 爱搜 AISearch</title>
+    <title data-i18n="meta.titleAll">快速访问 - 爱搜 AISearch</title>
     <style>
         * {
             margin: 0;
@@ -166,17 +166,19 @@
 </head>
 <body>
     <div class="header">
-        <h1>🌟 所有网站一览</h1>
+        <h1 data-i18n="all.title">🌟 所有网站一览</h1>
         <p class="stats" id="stats"></p>
         <div class="search-box">
-            <input type="text" id="searchInput" placeholder="快速搜索网站名称、标签或描述..." />
+            <input type="text" id="searchInput" data-i18n-placeholder="all.placeholder" placeholder="快速搜索网站名称、标签或描述..." />
         </div>
     </div>
     
     <div class="container" id="container"></div>
     
-    <a href="/" class="back-link">🏠 返回首页</a>
+    <a href="/" class="back-link" data-i18n="all.back">🏠 返回首页</a>
     
+    <script src="i18n.js"></script>
+    <script src="i18n-catalog.js"></script>
     <script src="websites.js"></script>
     <script>
         // 按分类整理网站
@@ -188,9 +190,21 @@
             categorized[site.category].push(site);
         });
         
-        // 显示统计
-        document.getElementById('stats').textContent = 
-            `共收录 ${websitesDatabase.length} 个网站 / ${Object.keys(categorized).length} 个分类`;
+        function catalogLabel(name) {
+            if (window.AisouI18n && typeof AisouI18n.catalogName === 'function') {
+                return AisouI18n.catalogName(name);
+            }
+            return name;
+        }
+
+        function updateDirectoryStats() {
+            document.getElementById('stats').textContent = t('all.stats', {
+                sites: websitesDatabase.length,
+                cats: Object.keys(categorized).length
+            });
+        }
+
+        updateDirectoryStats();
         
         // 渲染所有分类
         const container = document.getElementById('container');
@@ -202,21 +216,32 @@
                 // 搜索模式：显示所有匹配的网站
                 const filtered = sites.filter(site => {
                     const searchText = query.toLowerCase();
-                    return site.name.toLowerCase().includes(searchText) ||
-                           site.category.toLowerCase().includes(searchText) ||
-                           (site.subtype && site.subtype.toLowerCase().includes(searchText)) ||
-                           site.description.toLowerCase().includes(searchText) ||
-                           site.tags.some(tag => tag.toLowerCase().includes(searchText));
+                    const name = String(site.name || '').toLowerCase();
+                    const category = String(site.category || '').toLowerCase();
+                    const description = String(site.description || '').toLowerCase();
+                    const tags = Array.isArray(site.tags) ? site.tags : [];
+                    return name.includes(searchText) ||
+                           category.includes(searchText) ||
+                           catalogLabel(site.category || '').toLowerCase().includes(searchText) ||
+                           (site.subtype && String(site.subtype).toLowerCase().includes(searchText)) ||
+                           description.includes(searchText) ||
+                           tags.some(tag => String(tag || '').toLowerCase().includes(searchText));
                 });
                 
                 if (filtered.length === 0) {
-                    container.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">未找到匹配的网站</p>';
+                    const empty = document.createElement('p');
+                    empty.style.cssText = 'text-align:center;color:#666;padding:40px;';
+                    empty.textContent = t('all.empty');
+                    container.appendChild(empty);
                     return;
                 }
                 
                 const section = document.createElement('div');
                 section.className = 'category-section';
-                section.innerHTML = `<h2 class="category-title">搜索结果 (${filtered.length}个)</h2>`;
+                const heading = document.createElement('h2');
+                heading.className = 'category-title';
+                heading.textContent = t('all.searchHeading', { n: filtered.length });
+                section.appendChild(heading);
                 
                 const grid = document.createElement('div');
                 grid.className = 'sites-grid';
@@ -234,7 +259,10 @@
                     const section = document.createElement('div');
                     section.className = 'category-section';
                     
-                    section.innerHTML = `<h2 class="category-title">${category} (${sites.length})</h2>`;
+                    const heading = document.createElement('h2');
+                    heading.className = 'category-title';
+                    heading.textContent = catalogLabel(category) + ' (' + sites.length + ')';
+                    section.appendChild(heading);
                     
                     const grid = document.createElement('div');
                     grid.className = 'sites-grid';
@@ -288,6 +316,11 @@
             searchTimer = setTimeout(() => {
                 renderSites(websitesDatabase, e.target.value.trim());
             }, 300);
+        });
+
+        document.addEventListener('aisou:lang', () => {
+            updateDirectoryStats();
+            renderSites(websitesDatabase, searchInput.value.trim());
         });
     </script>
 </body>

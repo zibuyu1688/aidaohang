@@ -22,7 +22,33 @@ let aiResults = [];           // AI搜索结果
 let aiSearchComplete = false; // AI搜索是否完成
 let isFetchingAI = false;     // 是否正在拉取AI结果
 let currentQuery = '';
+let resultsView = 'idle';
+let resultsCountMode = 'shown';
 const AI_BATCH_LIMIT = 6;     // 每次AI仅返回最多6条
+
+function escapeHtml(text) {
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function renderResultsCount() {
+    if (resultsCountMode === 'local') {
+        resultsCount.textContent = t('results.localCount', { n: localResults.length });
+        return;
+    }
+    if (resultsCountMode === 'none') {
+        resultsCount.textContent = t('results.noneCount');
+        return;
+    }
+    if (resultsCountMode === 'hidden') {
+        resultsCount.textContent = '';
+        return;
+    }
+    resultsCount.textContent = t('results.count', { n: currentDisplayedCount });
+}
 
 // 分类颜色映射缓存
 const categoryColorCache = new Map();
@@ -160,57 +186,169 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     columnsPerRow = getColumnsPerRow();
+    bindHotScroller();
 });
 
-// 加载热门网站
+const hotSitesByUrl = new Map();
+let hotDragged = false;
+
+function currentUiLang() {
+    return window.AisouI18n && typeof AisouI18n.getLang === 'function'
+        ? AisouI18n.getLang()
+        : 'zh-CN';
+}
+
+function findHotSite(url) {
+    return websitesDatabase.find(site => site.url === url) || null;
+}
+
+// 加载本周热门网站
 function loadHotSites() {
     hotList.innerHTML = '';
-    
-    // 最多显示8个热门网站
-    const maxHotSites = 8;
-    let count = 0;
-    
-    hotWebsites.forEach(siteUrl => {
-        if (count >= maxHotSites) return;
-        
-        const site = websitesDatabase.find(s => s.url === siteUrl);
-        if (site) {
-            const item = createHotSiteElement(site);
-            hotList.appendChild(item);
-            count++;
-        } else {
-            console.warn(`Hot site with URL ${siteUrl} not found in database.`);
+    hotSitesByUrl.clear();
+
+    if (typeof getWeeklyHotTools !== 'function') {
+        console.warn('hot-tools.js 未加载，热门卡片无法展示。');
+        updateHotNav();
+        return;
+    }
+
+    getWeeklyHotTools().forEach(entry => {
+        const site = findHotSite(entry.url);
+        if (!site) {
+            console.warn(`Hot site with URL ${entry.url} not found in database.`);
+            return;
         }
+        hotSitesByUrl.set(entry.url, entry);
+        hotList.appendChild(createHotSiteElement(site, entry));
+    });
+    requestAnimationFrame(updateHotNav);
+}
+
+function hotBlurb(entry) {
+    if (typeof hotToolBlurb === 'function') {
+        return hotToolBlurb(entry, currentUiLang());
+    }
+    return '';
+}
+
+function refreshHotCardDescriptions() {
+    hotList.querySelectorAll('.hot-item').forEach(card => {
+        const entry = hotSitesByUrl.get(card.dataset.url);
+        const text = card.querySelector('p');
+        if (entry && text) text.textContent = hotBlurb(entry);
     });
 }
 
-// 创建热门网站元素
-function createHotSiteElement(site) {
+// 创建热门网站元素。名称用数据库品牌名，说明用当前界面语言。
+function createHotSiteElement(site, entry) {
     const div = document.createElement('div');
     div.className = 'hot-item';
-    div.innerHTML = `
-        <h4>${site.name}</h4>
-        <p>${site.description.substring(0, 30)}...</p>
-    `;
-    
+    div.setAttribute('role', 'listitem');
+    div.dataset.url = entry.url;
+
+    const title = document.createElement('h4');
+    title.textContent = site.name;
+    const text = document.createElement('p');
+    text.textContent = hotBlurb(entry);
+    div.append(title, text);
+
     div.addEventListener('click', () => {
-        window.open(site.url, '_blank');
+        if (hotDragged) return;
+        window.open(site.url, '_blank', 'noopener');
     });
-    
+
     return div;
 }
+
+function updateHotNav() {
+    const prev = document.getElementById('hotPrev');
+    const next = document.getElementById('hotNext');
+    if (!prev || !next) return;
+    const max = hotList.scrollWidth - hotList.clientWidth;
+    prev.disabled = hotList.scrollLeft <= 2;
+    next.disabled = hotList.scrollLeft >= max - 2;
+}
+
+function scrollHotList(direction) {
+    const card = hotList.querySelector('.hot-item');
+    const gap = 12;
+    const amount = card ? card.getBoundingClientRect().width + gap : 222;
+    hotList.scrollBy({ left: direction * amount, behavior: 'smooth' });
+}
+
+function bindHotScroller() {
+    const prev = document.getElementById('hotPrev');
+    const next = document.getElementById('hotNext');
+    if (prev) prev.addEventListener('click', () => scrollHotList(-1));
+    if (next) next.addEventListener('click', () => scrollHotList(1));
+
+    let dragging = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    hotList.addEventListener('pointerdown', (event) => {
+        startX = event.clientX;
+        hotDragged = false;
+        if (event.pointerType === 'touch' || event.button !== 0) return;
+        dragging = true;
+        startScroll = hotList.scrollLeft;
+        hotList.classList.add('is-dragging');
+        hotList.setPointerCapture(event.pointerId);
+    });
+
+    hotList.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch') {
+            if (Math.abs(event.clientX - startX) > 6) hotDragged = true;
+            return;
+        }
+        if (!dragging) return;
+        const delta = event.clientX - startX;
+        if (Math.abs(delta) > 6) hotDragged = true;
+        hotList.scrollLeft = startScroll - delta;
+    });
+
+    const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        hotList.classList.remove('is-dragging');
+    };
+    hotList.addEventListener('pointerup', endDrag);
+    hotList.addEventListener('pointercancel', endDrag);
+    hotList.addEventListener('click', (event) => {
+        if (!hotDragged) return;
+        event.preventDefault();
+        event.stopPropagation();
+        hotDragged = false;
+    }, true);
+
+    hotList.addEventListener('scroll', updateHotNav, { passive: true });
+    hotList.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            scrollHotList(1);
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            scrollHotList(-1);
+        }
+    });
+    window.addEventListener('resize', updateHotNav);
+}
+
+document.addEventListener('aisou:lang', refreshHotCardDescriptions);
 
 // 处理搜索
 async function handleSearch() {
     const query = searchInput.value.trim();
     
     if (!query) {
-        alert('请输入搜索关键词');
+        alert(t('search.emptyAlert'));
         return;
     }
     
     console.log('🔎 用户搜索:', query);
     
+    resultsView = 'idle';
     // 隐藏热门推荐，显示加载动画
     hotSites.classList.add('hidden');
     results.classList.add('hidden');
@@ -267,11 +405,13 @@ async function handleSearch() {
             error: error
         });
         
+        resultsView = 'error-search';
+        resultsCountMode = 'hidden';
         loading.classList.add('hidden');
         results.classList.remove('hidden');
-        resultsTitle.textContent = '😢 搜索出错';
+        resultsTitle.textContent = t('results.errorTitle');
         resultsCount.textContent = '';
-        resultsList.innerHTML = '<p style="text-align:center;color:#ff3b30;padding:40px;">搜索出错，请检查您的网络连接或稍后重试</p>';
+        resultsList.innerHTML = '<p style="text-align:center;color:#ff3b30;padding:40px;">' + escapeHtml(t('results.errorNetwork')) + '</p>';
         loadMoreContainer.classList.add('hidden');
     }
 }
@@ -338,9 +478,12 @@ async function loadNextAIBatch() {
         aiSearchComplete = true;
         if (currentDisplayedCount <= localResults.length) {
             results.classList.remove('hidden');
-            resultsCount.textContent = `${localResults.length} 个本地结果`;
+            resultsCountMode = 'local';
+            if (resultsView === 'idle') resultsView = 'list';
+            renderResultsCount();
         }
-        alert(`AI 推荐加载失败：${error.message || '请检查本地服务和控制台日志'}`);
+        const detail = (window.AisouI18n && AisouI18n.translateError(error.message)) || error.message || t('results.aiFailFallback');
+        alert(t('results.aiFail', { message: detail || t('results.aiFailFallback') }));
     } finally {
         isFetchingAI = false;
         updateLoadMoreButton();
@@ -690,19 +833,23 @@ function displayResults(searchResults, query) {
     
     if (!Array.isArray(searchResults)) {
         console.error('searchResults 不是数组:', searchResults);
+        resultsView = 'error-generic';
+        resultsCountMode = 'hidden';
         results.classList.remove('hidden');
-        resultsTitle.textContent = '😢 搜索出错';
+        resultsTitle.textContent = t('results.errorTitle');
         resultsCount.textContent = '';
-        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">搜索过程中出现错误，请稍后重试</p>';
+        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">' + escapeHtml(t('results.errorGeneric')) + '</p>';
         loadMoreContainer.classList.add('hidden');
         return;
     }
     
     if (searchResults.length === 0) {
+        resultsView = 'empty';
+        resultsCountMode = 'hidden';
         results.classList.remove('hidden');
-        resultsTitle.textContent = '😢 没有找到相关网站';
+        resultsTitle.textContent = t('results.noneTitle');
         resultsCount.textContent = '';
-        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">试试其他关键词吧<br><br>💡 试试搜索："抠图"、"去水印"、"AI绘画"</p>';
+        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">' + t('results.noneBody') + '</p>';
         loadMoreContainer.classList.add('hidden');
         return;
     }
@@ -730,7 +877,8 @@ function displayResults(searchResults, query) {
     // 显示初始结果
     results.classList.remove('hidden');
     resultsTitle.textContent = '';
-    resultsCount.textContent = `${allSearchResults.length} 个结果`;
+    resultsCountMode = 'shown';
+    resultsCount.textContent = t('results.count', { n: allSearchResults.length });
     
     // 显示第一批结果
     displayMore();
@@ -752,7 +900,7 @@ async function handleLoadMore() {
     }
     
     loadMoreBtn.disabled = true;
-    loadMoreText.textContent = '加载中...';
+    loadMoreText.textContent = t('loadMore.loading');
     
     try {
         if (currentDisplayedCount < allSearchResults.length) {
@@ -783,7 +931,8 @@ function showResultsHint(message, duration = 2600) {
         results.insertBefore(hint, resultsList);
     }
 
-    hint.textContent = message;
+    hint.dataset.i18nKey = message;
+    hint.textContent = t(message);
     hint.classList.add('visible');
 
     if (resultsHintTimer) {
@@ -806,9 +955,11 @@ function displayMore() {
     // 如果本地结果为空，显示加载提示
     if (allSearchResults.length === 0) {
         console.log('⏳ 当前无结果，提示用户点击 AI 推荐...');
-        resultsCount.textContent = '暂无结果';
+        resultsView = 'awaiting';
+        resultsCountMode = 'none';
+        resultsCount.textContent = t('results.noneCount');
         resultsList.innerHTML = '';
-        showResultsHint('暂无匹配结果，可点击下方“更多推荐（AI推荐）”获取网站建议');
+        showResultsHint('results.emptyHint');
         updateLoadMoreButton();
         return;
     }
@@ -845,9 +996,11 @@ function displayMore() {
     }
     
     currentDisplayedCount = endIndex;
+    resultsView = 'list';
+    resultsCountMode = 'shown';
     
     // 更新结果计数
-    resultsCount.textContent = `${currentDisplayedCount} 个结果`;
+    resultsCount.textContent = t('results.count', { n: currentDisplayedCount });
     
     // 更新"更多推荐"按钮
     updateLoadMoreButton();
@@ -874,28 +1027,28 @@ function updateLoadMoreButton() {
     if (canShowBuffered) {
         loadMoreContainer.classList.remove('hidden');
         loadMoreBtn.disabled = false;
-        loadMoreText.textContent = `更多推荐 (剩余 ${remainingBuffered} 个)`;
+        loadMoreText.textContent = t('loadMore.remaining', { n: remainingBuffered });
         return;
     }
     
     if (isFetchingAI) {
         loadMoreContainer.classList.remove('hidden');
         loadMoreBtn.disabled = true;
-        loadMoreText.textContent = 'AI 搜索中...';
+        loadMoreText.textContent = t('loadMore.aiSearching');
         return;
     }
     
     if (canTriggerAI) {
         loadMoreContainer.classList.remove('hidden');
         loadMoreBtn.disabled = false;
-        loadMoreText.textContent = '更多推荐 (AI推荐)';
+        loadMoreText.textContent = t('loadMore.ai');
         return;
     }
     
     if (localRemaining > 0) {
         loadMoreContainer.classList.remove('hidden');
         loadMoreBtn.disabled = false;
-        loadMoreText.textContent = `更多推荐 (剩余 ${localRemaining} 个)`;
+        loadMoreText.textContent = t('loadMore.remaining', { n: localRemaining });
         return;
     }
     
@@ -910,11 +1063,11 @@ function createResultElement(site) {
     div.className = 'result-item';
     
     const isAI = site.source === 'ai';
-    const tagText = isAI ? 'AI推荐' : site.category;
+    const tagText = isAI ? t('tag.ai') : site.category;
     const subtypeText = !isAI && site.subtype ? site.subtype : '';
     
-    // 获取分类颜色
-    const colorScheme = getCategoryColor(tagText);
+    // 获取分类颜色。AI 标签用固定原文键，避免译文改变配色。
+    const colorScheme = getCategoryColor(isAI ? 'AI推荐' : tagText);
     
     // 创建标签样式
     const tagStyle = `background: ${colorScheme.bg}; color: ${colorScheme.text};`;
@@ -939,4 +1092,66 @@ function createResultElement(site) {
     
     return div;
 }
+
+function refreshHintText() {
+    const hint = document.getElementById('resultsHint');
+    if (hint && hint.dataset.i18nKey && hint.classList.contains('visible')) {
+        hint.textContent = t(hint.dataset.i18nKey);
+    }
+}
+
+function refreshLocalizedDynamicText() {
+    if (!results || resultsView === 'idle' || results.classList.contains('hidden')) return;
+    const mode = resultsCountMode;
+
+    if (resultsView === 'error-search') {
+        resultsTitle.textContent = t('results.errorTitle');
+        resultsCountMode = 'hidden';
+        renderResultsCount();
+        resultsList.innerHTML = '<p style="text-align:center;color:#ff3b30;padding:40px;">' + escapeHtml(t('results.errorNetwork')) + '</p>';
+        return;
+    }
+
+    if (resultsView === 'error-generic') {
+        resultsTitle.textContent = t('results.errorTitle');
+        resultsCountMode = 'hidden';
+        renderResultsCount();
+        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">' + escapeHtml(t('results.errorGeneric')) + '</p>';
+        return;
+    }
+
+    if (resultsView === 'empty') {
+        resultsTitle.textContent = t('results.noneTitle');
+        resultsCountMode = 'hidden';
+        renderResultsCount();
+        resultsList.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">' + t('results.noneBody') + '</p>';
+        return;
+    }
+
+    if (resultsView === 'awaiting') {
+        resultsCountMode = 'none';
+        renderResultsCount();
+        refreshHintText();
+        updateLoadMoreButton();
+        return;
+    }
+
+    if (resultsView === 'list') {
+        const shown = currentDisplayedCount;
+        resultsTitle.textContent = '';
+        resultsList.innerHTML = '';
+        for (let i = 0; i < shown; i += 1) {
+            const site = allSearchResults[i];
+            if (!site) continue;
+            const item = createResultElement(site);
+            if (item) resultsList.appendChild(item);
+        }
+        resultsCountMode = mode === 'local' ? 'local' : 'shown';
+        renderResultsCount();
+        refreshHintText();
+        updateLoadMoreButton();
+    }
+}
+
+document.addEventListener('aisou:lang', refreshLocalizedDynamicText);
 

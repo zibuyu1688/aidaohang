@@ -51,7 +51,7 @@
                 aiSearching: 'AI 搜索中...',
                 ai: '更多推荐 (AI推荐)'
             },
-            hot: { title: '热门工具' },
+            hot: { title: '热门工具', prev: '向左查看', next: '向右查看' },
             lang: { label: '语言' },
             tag: { ai: 'AI推荐' },
             all: {
@@ -152,7 +152,7 @@
                 aiSearching: 'AI 搜尋中...',
                 ai: '更多推薦（AI 推薦）'
             },
-            hot: { title: '熱門工具' },
+            hot: { title: '熱門工具', prev: '向左查看', next: '向右查看' },
             lang: { label: '語言' },
             tag: { ai: 'AI 推薦' },
             all: {
@@ -253,7 +253,7 @@
                 aiSearching: 'AI search in progress...',
                 ai: 'More suggestions (AI)'
             },
-            hot: { title: 'Popular tools' },
+            hot: { title: 'Popular tools', prev: 'Show previous tools', next: 'Show next tools' },
             lang: { label: 'Language' },
             tag: { ai: 'AI suggested' },
             all: {
@@ -354,7 +354,7 @@
                 aiSearching: 'AI検索中...',
                 ai: 'さらに表示（AI）'
             },
-            hot: { title: '人気ツール' },
+            hot: { title: '人気ツール', prev: '前のツール', next: '次のツール' },
             lang: { label: '言語' },
             tag: { ai: 'AI提案' },
             all: {
@@ -455,7 +455,7 @@
                 aiSearching: 'AI 검색 중...',
                 ai: '더 보기 (AI)'
             },
-            hot: { title: '인기 도구' },
+            hot: { title: '인기 도구', prev: '이전 도구', next: '다음 도구' },
             lang: { label: '언어' },
             tag: { ai: 'AI 추천' },
             all: {
@@ -556,7 +556,7 @@
                 aiSearching: 'Recherche IA...',
                 ai: 'Plus de suggestions (IA)'
             },
-            hot: { title: 'Outils populaires' },
+            hot: { title: 'Outils populaires', prev: 'Outils précédents', next: 'Outils suivants' },
             lang: { label: 'Langue' },
             tag: { ai: 'Suggestion IA' },
             all: {
@@ -657,7 +657,7 @@
                 aiSearching: 'KI-Suche läuft...',
                 ai: 'Weitere Vorschläge (KI)'
             },
-            hot: { title: 'Beliebte Tools' },
+            hot: { title: 'Beliebte Tools', prev: 'Vorherige Tools', next: 'Nächste Tools' },
             lang: { label: 'Sprache' },
             tag: { ai: 'KI-Vorschlag' },
             all: {
@@ -758,7 +758,7 @@
                 aiSearching: 'Ricerca IA in corso...',
                 ai: 'Altri suggerimenti (IA)'
             },
-            hot: { title: 'Strumenti popolari' },
+            hot: { title: 'Strumenti popolari', prev: 'Strumenti precedenti', next: 'Strumenti successivi' },
             lang: { label: 'Lingua' },
             tag: { ai: 'Suggerimento IA' },
             all: {
@@ -859,7 +859,7 @@
                 aiSearching: 'Идёт поиск ИИ...',
                 ai: 'Ещё рекомендации (ИИ)'
             },
-            hot: { title: 'Популярные инструменты' },
+            hot: { title: 'Популярные инструменты', prev: 'Предыдущие', next: 'Следующие' },
             lang: { label: 'Язык' },
             tag: { ai: 'Рекомендация ИИ' },
             all: {

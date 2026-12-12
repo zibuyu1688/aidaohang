@@ -196,6 +196,7 @@
     <script src="i18n.js"></script>
     <script src="i18n-catalog.js"></script>
     <script src="websites.js"></script>
+    <script src="hot-tools.js"></script>
     <script>
         // 统计数据
         const totalCount = websitesDatabase.length;
@@ -210,7 +211,9 @@
         });
         
         const categoryCount = Object.keys(categories).length;
-        const hotCount = hotWebsites.length;
+        const hotCount = typeof getWeeklyHotTools === 'function'
+            ? getWeeklyHotTools().length
+            : hotWebsites.length;
         
         // 找出最大分类
         let maxCat = '';

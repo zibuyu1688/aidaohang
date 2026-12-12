@@ -186,45 +186,156 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     columnsPerRow = getColumnsPerRow();
+    bindHotScroller();
 });
 
-// 加载热门网站
+const hotSitesByUrl = new Map();
+let hotDragged = false;
+
+function currentUiLang() {
+    return window.AisouI18n && typeof AisouI18n.getLang === 'function'
+        ? AisouI18n.getLang()
+        : 'zh-CN';
+}
+
+function findHotSite(url) {
+    return websitesDatabase.find(site => site.url === url) || null;
+}
+
+// 加载本周热门网站
 function loadHotSites() {
     hotList.innerHTML = '';
-    
-    // 最多显示8个热门网站
-    const maxHotSites = 8;
-    let count = 0;
-    
-    hotWebsites.forEach(siteUrl => {
-        if (count >= maxHotSites) return;
-        
-        const site = websitesDatabase.find(s => s.url === siteUrl);
-        if (site) {
-            const item = createHotSiteElement(site);
-            hotList.appendChild(item);
-            count++;
-        } else {
-            console.warn(`Hot site with URL ${siteUrl} not found in database.`);
+    hotSitesByUrl.clear();
+
+    if (typeof getWeeklyHotTools !== 'function') {
+        console.warn('hot-tools.js 未加载，热门卡片无法展示。');
+        updateHotNav();
+        return;
+    }
+
+    getWeeklyHotTools().forEach(entry => {
+        const site = findHotSite(entry.url);
+        if (!site) {
+            console.warn(`Hot site with URL ${entry.url} not found in database.`);
+            return;
         }
+        hotSitesByUrl.set(entry.url, entry);
+        hotList.appendChild(createHotSiteElement(site, entry));
+    });
+    requestAnimationFrame(updateHotNav);
+}
+
+function hotBlurb(entry) {
+    if (typeof hotToolBlurb === 'function') {
+        return hotToolBlurb(entry, currentUiLang());
+    }
+    return '';
+}
+
+function refreshHotCardDescriptions() {
+    hotList.querySelectorAll('.hot-item').forEach(card => {
+        const entry = hotSitesByUrl.get(card.dataset.url);
+        const text = card.querySelector('p');
+        if (entry && text) text.textContent = hotBlurb(entry);
     });
 }
 
-// 创建热门网站元素
-function createHotSiteElement(site) {
+// 创建热门网站元素。名称用数据库品牌名，说明用当前界面语言。
+function createHotSiteElement(site, entry) {
     const div = document.createElement('div');
     div.className = 'hot-item';
-    div.innerHTML = `
-        <h4>${site.name}</h4>
-        <p>${site.description.substring(0, 30)}...</p>
-    `;
-    
+    div.setAttribute('role', 'listitem');
+    div.dataset.url = entry.url;
+
+    const title = document.createElement('h4');
+    title.textContent = site.name;
+    const text = document.createElement('p');
+    text.textContent = hotBlurb(entry);
+    div.append(title, text);
+
     div.addEventListener('click', () => {
-        window.open(site.url, '_blank');
+        if (hotDragged) return;
+        window.open(site.url, '_blank', 'noopener');
     });
-    
+
     return div;
 }
+
+function updateHotNav() {
+    const prev = document.getElementById('hotPrev');
+    const next = document.getElementById('hotNext');
+    if (!prev || !next) return;
+    const max = hotList.scrollWidth - hotList.clientWidth;
+    prev.disabled = hotList.scrollLeft <= 2;
+    next.disabled = hotList.scrollLeft >= max - 2;
+}
+
+function scrollHotList(direction) {
+    const card = hotList.querySelector('.hot-item');
+    const gap = 12;
+    const amount = card ? card.getBoundingClientRect().width + gap : 222;
+    hotList.scrollBy({ left: direction * amount, behavior: 'smooth' });
+}
+
+function bindHotScroller() {
+    const prev = document.getElementById('hotPrev');
+    const next = document.getElementById('hotNext');
+    if (prev) prev.addEventListener('click', () => scrollHotList(-1));
+    if (next) next.addEventListener('click', () => scrollHotList(1));
+
+    let dragging = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    hotList.addEventListener('pointerdown', (event) => {
+        startX = event.clientX;
+        hotDragged = false;
+        if (event.pointerType === 'touch' || event.button !== 0) return;
+        dragging = true;
+        startScroll = hotList.scrollLeft;
+        hotList.classList.add('is-dragging');
+        hotList.setPointerCapture(event.pointerId);
+    });
+
+    hotList.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch') {
+            if (Math.abs(event.clientX - startX) > 6) hotDragged = true;
+            return;
+        }
+        if (!dragging) return;
+        const delta = event.clientX - startX;
+        if (Math.abs(delta) > 6) hotDragged = true;
+        hotList.scrollLeft = startScroll - delta;
+    });
+
+    const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        hotList.classList.remove('is-dragging');
+    };
+    hotList.addEventListener('pointerup', endDrag);
+    hotList.addEventListener('pointercancel', endDrag);
+    hotList.addEventListener('click', (event) => {
+        if (!hotDragged) return;
+        event.preventDefault();
+        event.stopPropagation();
+        hotDragged = false;
+    }, true);
+
+    hotList.addEventListener('scroll', updateHotNav, { passive: true });
+    hotList.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            scrollHotList(1);
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            scrollHotList(-1);
+        }
+    });
+    window.addEventListener('resize', updateHotNav);
+}
+
+document.addEventListener('aisou:lang', refreshHotCardDescriptions);
 
 // 处理搜索
 async function handleSearch() {

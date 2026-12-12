@@ -84,8 +84,22 @@
 
         <!-- 热门推荐 -->
         <div id="hotSites" class="hot-sites">
-            <h3 data-i18n="hot.title">热门工具</h3>
-            <div class="hot-list" id="hotList"></div>
+            <div class="hot-heading">
+                <h3 id="hotTitle" data-i18n="hot.title">热门工具</h3>
+                <div class="hot-nav-group">
+                    <button type="button" class="hot-nav" id="hotPrev" data-i18n-aria="hot.prev" aria-label="向左查看">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" class="hot-nav" id="hotNext" data-i18n-aria="hot.next" aria-label="向右查看">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="hot-list" id="hotList" role="list" tabindex="0" aria-labelledby="hotTitle"></div>
         </div>
     </div>
 
@@ -94,6 +108,7 @@
     <script src="i18n.js"></script>
     <script src="config.js"></script>
     <script src="websites.js"></script>
+    <script src="hot-tools.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

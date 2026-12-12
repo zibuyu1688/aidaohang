@@ -190,7 +190,13 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const hotSitesByUrl = new Map();
+const HOT_PAGE_COLUMNS = 4;
+const HOT_ROWS = 2;
+const HOT_AUTO_MS = 3000;
 let hotDragged = false;
+let hotPausedHover = false;
+let hotPausedDrag = false;
+let hotAutoTimer = null;
 
 function currentUiLang() {
     return window.AisouI18n && typeof AisouI18n.getLang === 'function'
@@ -202,27 +208,51 @@ function findHotSite(url) {
     return websitesDatabase.find(site => site.url === url) || null;
 }
 
-// 加载本周热门网站
+function hotVisibleColumns() {
+    if (window.matchMedia('(max-width: 480px)').matches) return 1;
+    if (window.matchMedia('(max-width: 768px)').matches) return 2;
+    return HOT_PAGE_COLUMNS;
+}
+
+function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function placeHotCard(element, index) {
+    const perPage = HOT_PAGE_COLUMNS * HOT_ROWS;
+    const page = Math.floor(index / perPage);
+    const within = index % perPage;
+    const row = Math.floor(within / HOT_PAGE_COLUMNS) + 1;
+    const column = page * HOT_PAGE_COLUMNS + (within % HOT_PAGE_COLUMNS) + 1;
+    element.style.gridRow = String(row);
+    element.style.gridColumn = String(column);
+}
+
+// 加载固定的 16 个热门 AI 工具
 function loadHotSites() {
     hotList.innerHTML = '';
     hotSitesByUrl.clear();
 
-    if (typeof getWeeklyHotTools !== 'function') {
+    if (typeof getFeaturedHotTools !== 'function') {
         console.warn('hot-tools.js 未加载，热门卡片无法展示。');
-        updateHotNav();
         return;
     }
 
-    getWeeklyHotTools().forEach(entry => {
+    const entries = getFeaturedHotTools();
+    let placed = 0;
+    entries.forEach(entry => {
         const site = findHotSite(entry.url);
         if (!site) {
             console.warn(`Hot site with URL ${entry.url} not found in database.`);
             return;
         }
         hotSitesByUrl.set(entry.url, entry);
-        hotList.appendChild(createHotSiteElement(site, entry));
+        const card = createHotSiteElement(site, entry);
+        placeHotCard(card, placed);
+        hotList.appendChild(card);
+        placed += 1;
     });
-    requestAnimationFrame(updateHotNav);
+    requestAnimationFrame(startHotAutoSlide);
 }
 
 function hotBlurb(entry) {
@@ -248,7 +278,7 @@ function createHotSiteElement(site, entry) {
     div.dataset.url = entry.url;
 
     const title = document.createElement('h4');
-    title.textContent = site.name;
+    title.textContent = typeof hotToolName === 'function' ? hotToolName(entry, site.name) : site.name;
     const text = document.createElement('p');
     text.textContent = hotBlurb(entry);
     div.append(title, text);
@@ -261,35 +291,84 @@ function createHotSiteElement(site, entry) {
     return div;
 }
 
-function updateHotNav() {
-    const prev = document.getElementById('hotPrev');
-    const next = document.getElementById('hotNext');
-    if (!prev || !next) return;
-    const max = hotList.scrollWidth - hotList.clientWidth;
-    prev.disabled = hotList.scrollLeft <= 2;
-    next.disabled = hotList.scrollLeft >= max - 2;
+function hotScrollMetrics() {
+    const card = hotList.querySelector('.hot-item');
+    const gap = parseFloat(getComputedStyle(hotList).columnGap) || 12;
+    const column = card ? card.getBoundingClientRect().width + gap : 200;
+    const max = Math.max(0, hotList.scrollWidth - hotList.clientWidth);
+    const page = Math.min(max, Math.max(column, hotVisibleColumns() * column));
+    return { column, page, max };
 }
 
 function scrollHotList(direction) {
-    const card = hotList.querySelector('.hot-item');
-    const gap = 12;
-    const amount = card ? card.getBoundingClientRect().width + gap : 222;
-    hotList.scrollBy({ left: direction * amount, behavior: 'smooth' });
+    const { page, max } = hotScrollMetrics();
+    const current = hotList.scrollLeft;
+    let next = current + direction * page;
+    let behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    if (direction > 0 && current >= max - 4) {
+        next = 0;
+        behavior = 'auto';
+    } else if (direction < 0 && current <= 4) {
+        next = max;
+        behavior = 'auto';
+    } else {
+        next = Math.max(0, Math.min(max, next));
+    }
+    hotList.scrollTo({ left: next, behavior });
+}
+
+function hotAutoPaused() {
+    return hotPausedHover || hotPausedDrag || document.hidden || prefersReducedMotion() || hotSites.classList.contains('hidden');
+}
+
+function stopHotAutoSlide() {
+    if (hotAutoTimer) {
+        clearInterval(hotAutoTimer);
+        hotAutoTimer = null;
+    }
+}
+
+function startHotAutoSlide() {
+    stopHotAutoSlide();
+    if (prefersReducedMotion()) return;
+    hotAutoTimer = setInterval(() => {
+        if (hotAutoPaused()) return;
+        scrollHotList(1);
+    }, HOT_AUTO_MS);
 }
 
 function bindHotScroller() {
     const prev = document.getElementById('hotPrev');
     const next = document.getElementById('hotNext');
-    if (prev) prev.addEventListener('click', () => scrollHotList(-1));
-    if (next) next.addEventListener('click', () => scrollHotList(1));
+    if (prev) prev.addEventListener('click', () => {
+        scrollHotList(-1);
+        startHotAutoSlide();
+    });
+    if (next) next.addEventListener('click', () => {
+        scrollHotList(1);
+        startHotAutoSlide();
+    });
 
     let dragging = false;
     let startX = 0;
     let startScroll = 0;
 
+    const pauseForHover = (event) => {
+        if (event.pointerType === 'touch') return;
+        hotPausedHover = true;
+    };
+    const resumeAfterHover = (event) => {
+        if (event.pointerType === 'touch') return;
+        hotPausedHover = false;
+        startHotAutoSlide();
+    };
+    hotSites.addEventListener('pointerenter', pauseForHover);
+    hotSites.addEventListener('pointerleave', resumeAfterHover);
+
     hotList.addEventListener('pointerdown', (event) => {
         startX = event.clientX;
         hotDragged = false;
+        hotPausedDrag = true;
         if (event.pointerType === 'touch' || event.button !== 0) return;
         dragging = true;
         startScroll = hotList.scrollLeft;
@@ -309,9 +388,14 @@ function bindHotScroller() {
     });
 
     const endDrag = () => {
-        if (!dragging) return;
+        hotPausedDrag = false;
+        if (!dragging) {
+            startHotAutoSlide();
+            return;
+        }
         dragging = false;
         hotList.classList.remove('is-dragging');
+        startHotAutoSlide();
     };
     hotList.addEventListener('pointerup', endDrag);
     hotList.addEventListener('pointercancel', endDrag);
@@ -322,17 +406,25 @@ function bindHotScroller() {
         hotDragged = false;
     }, true);
 
-    hotList.addEventListener('scroll', updateHotNav, { passive: true });
     hotList.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowRight') {
             event.preventDefault();
             scrollHotList(1);
+            startHotAutoSlide();
         } else if (event.key === 'ArrowLeft') {
             event.preventDefault();
             scrollHotList(-1);
+            startHotAutoSlide();
         }
     });
-    window.addEventListener('resize', updateHotNav);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopHotAutoSlide();
+        else startHotAutoSlide();
+    });
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (typeof motion.addEventListener === 'function') {
+        motion.addEventListener('change', startHotAutoSlide);
+    }
 }
 
 document.addEventListener('aisou:lang', refreshHotCardDescriptions);

@@ -38293,10 +38293,32 @@ const websitesDatabase = [
                 "XHunt Top100 2026-05-23",
                 "华语榜"
             ]
+        },
+        {
+            "name": "Meta Muse",
+            "description": "Meta 的个人 AI 助手，能浏览网页并替你完成任务",
+            "url": "https://muse.ai/",
+            "category": "AI聊天助手",
+            "tags": [
+                "Meta",
+                "个人AI助手",
+                "Muse"
+            ]
+        },
+        {
+            "name": "WorkBuddy",
+            "description": "腾讯的 AI 办公台，用一句话交付文档和表格",
+            "url": "https://www.workbuddy.cn/",
+            "category": "AI办公工具",
+            "tags": [
+                "腾讯",
+                "AI办公",
+                "WorkBuddy"
+            ]
         }
     ];
 
-// 旧的固定热门列表。首页展示已改由 hot-tools.js 按周轮换，见 docs/hot-tools.md。
+// 旧的固定热门列表。首页展示改由 hot-tools.js 的 16 个 AI 工具负责，见 docs/hot-tools.md。
 const hotWebsites = [
     "https://chat.deepseek.com",
     "https://chat.openai.com",

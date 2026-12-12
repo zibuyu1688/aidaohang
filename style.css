@@ -502,10 +502,14 @@ body {
 }
 
 .hot-list {
-    display: flex;
-    gap: 12px;
+    --hot-visible: 4;
+    --hot-gap: 12px;
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-template-columns: repeat(8, calc((100% - (var(--hot-visible) - 1) * var(--hot-gap)) / var(--hot-visible)));
+    gap: var(--hot-gap);
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     scroll-behavior: smooth;
     padding: 2px 2px 8px;
     cursor: grab;
@@ -555,8 +559,8 @@ body {
 }
 
 .hot-item {
-    flex: 0 0 210px;
     scroll-snap-align: start;
+    min-width: 0;
     background: #f5f5f7;
     padding: 16px;
     border-radius: 8px;
@@ -773,8 +777,8 @@ body {
         font-size: 48px;
     }
 
-    .hot-item {
-        flex-basis: 72%;
+    .hot-list {
+        --hot-visible: 2;
     }
     
     .settings-btn {
@@ -783,5 +787,11 @@ body {
         width: 44px;
         height: 44px;
         font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hot-list {
+        --hot-visible: 1;
     }
 }

@@ -1,0 +1,1730 @@
+[
+ {
+  "name": "GoDaddy",
+  "description": "全球最大的域名注册商与主机服务商，域名查询、注册、续费和交易一站式",
+  "url": "https://www.godaddy.com",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "海外"
+  ]
+ },
+ {
+  "name": "Namecheap",
+  "description": "高性价比海外域名注册商，免费隐私保护，常赠 SSL 证书",
+  "url": "https://www.namecheap.com",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "海外"
+  ]
+ },
+ {
+  "name": "Cloudflare Registrar",
+  "description": "Cloudflare 域名注册服务，按成本价收费无加价，自带 DNS 与 CDN",
+  "url": "https://dash.cloudflare.com/registrar",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "CDN"
+  ]
+ },
+ {
+  "name": "Namesilo",
+  "description": "老牌平价域名注册商，赠送免费域名隐私保护",
+  "url": "https://www.namesilo.com",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "海外"
+  ]
+ },
+ {
+  "name": "Porkbun",
+  "description": "近年口碑很好的低价域名注册商，界面简洁 API 强大",
+  "url": "https://porkbun.com",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "海外"
+  ]
+ },
+ {
+  "name": "Dynadot",
+  "description": "老牌域名注册商，批量注册与域名抢注工具齐全",
+  "url": "https://www.dynadot.com",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "海外"
+  ]
+ },
+ {
+  "name": "Name.com",
+  "description": "海外知名域名注册商，界面友好支持加密货币付款",
+  "url": "https://www.name.com",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "海外"
+  ]
+ },
+ {
+  "name": "Gandi",
+  "description": "法国老牌域名注册商，主打隐私与开放网络理念",
+  "url": "https://www.gandi.net",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "欧洲"
+  ]
+ },
+ {
+  "name": "1&1 IONOS",
+  "description": "欧洲大型域名与主机服务商，域名+主机+邮箱套餐齐全",
+  "url": "https://www.ionos.com",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "主机",
+   "欧洲"
+  ]
+ },
+ {
+  "name": "阿里云万网",
+  "description": "国内市场份额最大的域名注册平台，中文注册与备案一体",
+  "url": "https://wanwang.aliyun.com",
+  "category": "域名注册",
+  "subtype": "国内域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "国内"
+  ]
+ },
+ {
+  "name": "腾讯云域名",
+  "description": "腾讯云域名注册服务，支持批量查询、注册与解析",
+  "url": "https://dnspod.cloud.tencent.com",
+  "category": "域名注册",
+  "subtype": "国内域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "国内"
+  ]
+ },
+ {
+  "name": "西部数码",
+  "description": "国内老牌域名与主机服务商，域名注册和虚拟主机性价比高",
+  "url": "https://www.west.cn",
+  "category": "域名注册",
+  "subtype": "国内域名注册",
+  "tags": [
+   "域名",
+   "主机",
+   "国内"
+  ]
+ },
+ {
+  "name": "聚名网",
+  "description": "国内域名交易平台，支持域名注册、一口价和竞价交易",
+  "url": "https://www.juming.com",
+  "category": "域名注册",
+  "subtype": "国内域名注册",
+  "tags": [
+   "域名",
+   "交易",
+   "国内"
+  ]
+ },
+ {
+  "name": "爱名网",
+  "description": "国内域名注册与交易平台，提供域名经纪和中介服务",
+  "url": "https://www.22.cn",
+  "category": "域名注册",
+  "subtype": "国内域名注册",
+  "tags": [
+   "域名",
+   "交易",
+   "国内"
+  ]
+ },
+ {
+  "name": "新网",
+  "description": "国内早期域名注册商之一，企业域名与 SSL 服务齐全",
+  "url": "https://www.xinnet.com",
+  "category": "域名注册",
+  "subtype": "国内域名注册",
+  "tags": [
+   "域名",
+   "注册商",
+   "国内"
+  ]
+ },
+ {
+  "name": "Amazon Route 53",
+  "description": "AWS 的 DNS 与域名注册服务，稳定可靠适合全球化业务",
+  "url": "https://aws.amazon.com/route53/",
+  "category": "域名注册",
+  "subtype": "国外域名注册",
+  "tags": [
+   "域名",
+   "DNS",
+   "AWS"
+  ]
+ },
+ {
+  "name": "Vultr",
+  "description": "按小时计费的海外 VPS 服务商，全球节点多、价格亲民",
+  "url": "https://www.vultr.com",
+  "category": "服务器与云主机",
+  "subtype": "国外VPS",
+  "tags": [
+   "VPS",
+   "海外",
+   "云主机"
+  ]
+ },
+ {
+  "name": "DigitalOcean",
+  "description": "面向开发者的云主机平台，Droplet 简单易用文档丰富",
+  "url": "https://www.digitalocean.com",
+  "category": "服务器与云主机",
+  "subtype": "国外VPS",
+  "tags": [
+   "VPS",
+   "海外",
+   "开发者"
+  ]
+ },
+ {
+  "name": "Akamai Linode",
+  "description": "老牌高性价比 Linux VPS，被 Akamai 收购后稳定性更强",
+  "url": "https://www.linode.com",
+  "category": "服务器与云主机",
+  "subtype": "国外VPS",
+  "tags": [
+   "VPS",
+   "海外",
+   "Linux"
+  ]
+ },
+ {
+  "name": "Hetzner",
+  "description": "德国老牌服务器商，性能强价格低，独立站建站热门选择",
+  "url": "https://www.hetzner.com",
+  "category": "服务器与云主机",
+  "subtype": "国外VPS",
+  "tags": [
+   "VPS",
+   "欧洲",
+   "独立站"
+  ]
+ },
+ {
+  "name": "Contabo",
+  "description": "德国高配置低价 VPS 与独立服务器，适合预算有限的卖家",
+  "url": "https://contabo.com",
+  "category": "服务器与云主机",
+  "subtype": "国外VPS",
+  "tags": [
+   "VPS",
+   "欧洲",
+   "低价"
+  ]
+ },
+ {
+  "name": "Cloudways",
+  "description": "托管式云主机平台，一键部署 WordPress/Magento，免运维",
+  "url": "https://www.cloudways.com",
+  "category": "服务器与云主机",
+  "subtype": "国外主机",
+  "tags": [
+   "主机",
+   "WordPress",
+   "托管"
+  ]
+ },
+ {
+  "name": "SiteGround",
+  "description": "口碑很好的 WordPress 托管主机，速度与支持出色",
+  "url": "https://www.siteground.com",
+  "category": "服务器与云主机",
+  "subtype": "国外主机",
+  "tags": [
+   "主机",
+   "WordPress",
+   "建站"
+  ]
+ },
+ {
+  "name": "Bluehost",
+  "description": "WordPress 官方推荐的共享主机，适合外贸独立站新手",
+  "url": "https://www.bluehost.com",
+  "category": "服务器与云主机",
+  "subtype": "国外主机",
+  "tags": [
+   "主机",
+   "WordPress",
+   "建站"
+  ]
+ },
+ {
+  "name": "HostGator",
+  "description": "老牌共享主机与 VPS 服务商，套餐便宜适合小站起步",
+  "url": "https://www.hostgator.com",
+  "category": "服务器与云主机",
+  "subtype": "国外主机",
+  "tags": [
+   "主机",
+   "建站",
+   "海外"
+  ]
+ },
+ {
+  "name": "Kinsta",
+  "description": "高端 WordPress 托管主机，基于 Google Cloud，速度快",
+  "url": "https://kinsta.com",
+  "category": "服务器与云主机",
+  "subtype": "国外主机",
+  "tags": [
+   "主机",
+   "WordPress",
+   "高端"
+  ]
+ },
+ {
+  "name": "阿里云 ECS",
+  "description": "国内市场份额第一的云服务器，电商独立站与业务系统主力",
+  "url": "https://www.aliyun.com/product/ecs",
+  "category": "服务器与云主机",
+  "subtype": "国内云主机",
+  "tags": [
+   "云服务器",
+   "国内",
+   "阿里云"
+  ]
+ },
+ {
+  "name": "腾讯云服务器",
+  "description": "腾讯云 CVM 云服务器，微信生态与轻量应用体验好",
+  "url": "https://cloud.tencent.com/product/cvm",
+  "category": "服务器与云主机",
+  "subtype": "国内云主机",
+  "tags": [
+   "云服务器",
+   "国内",
+   "腾讯云"
+  ]
+ },
+ {
+  "name": "华为云",
+  "description": "华为云 Elastic Cloud Server，政企与合规场景常用",
+  "url": "https://www.huaweicloud.com/product/ecs.html",
+  "category": "服务器与云主机",
+  "subtype": "国内云主机",
+  "tags": [
+   "云服务器",
+   "国内",
+   "华为"
+  ]
+ },
+ {
+  "name": "百度智能云",
+  "description": "百度云云服务器与 AI 能力结合，适合 AI 应用部署",
+  "url": "https://cloud.baidu.com/product/bcc.html",
+  "category": "服务器与云主机",
+  "subtype": "国内云主机",
+  "tags": [
+   "云服务器",
+   "国内",
+   "百度"
+  ]
+ },
+ {
+  "name": "京东云",
+  "description": "京东云主机与云服务，电商场景与供应链结合紧密",
+  "url": "https://www.jdcloud.com/product/cvm",
+  "category": "服务器与云主机",
+  "subtype": "国内云主机",
+  "tags": [
+   "云服务器",
+   "国内",
+   "京东"
+  ]
+ },
+ {
+  "name": "UCloud",
+  "description": "国内中立云计算服务商，云主机与混合云方案成熟",
+  "url": "https://www.ucloud.cn",
+  "category": "服务器与云主机",
+  "subtype": "国内云主机",
+  "tags": [
+   "云服务器",
+   "国内",
+   "云计算"
+  ]
+ },
+ {
+  "name": "青云QingCloud",
+  "description": "国内企业级云平台，云主机与容器平台技术实力强",
+  "url": "https://www.qingcloud.com",
+  "category": "服务器与云主机",
+  "subtype": "国内云主机",
+  "tags": [
+   "云服务器",
+   "国内",
+   "云计算"
+  ]
+ },
+ {
+  "name": "Microsoft 365",
+  "description": "微软企业邮箱 Outlook + Office 办公套件，全球企业标配",
+  "url": "https://www.microsoft.com/microsoft-365",
+  "category": "企业邮箱",
+  "subtype": "国外企业邮箱",
+  "tags": [
+   "企业邮箱",
+   "办公",
+   "海外"
+  ]
+ },
+ {
+  "name": "Zoho Mail",
+  "description": "高性价比企业邮箱，免费版可用自有域名，外贸常用",
+  "url": "https://www.zoho.com/mail",
+  "category": "企业邮箱",
+  "subtype": "国外企业邮箱",
+  "tags": [
+   "企业邮箱",
+   "外贸",
+   "海外"
+  ]
+ },
+ {
+  "name": "Fastmail",
+  "description": "主打隐私与速度的老牌付费邮箱，支持自定义域名",
+  "url": "https://www.fastmail.com",
+  "category": "企业邮箱",
+  "subtype": "国外企业邮箱",
+  "tags": [
+   "企业邮箱",
+   "隐私",
+   "付费"
+  ]
+ },
+ {
+  "name": "Proton Mail",
+  "description": "端到端加密的隐私邮箱，瑞士服务，重视数据安全",
+  "url": "https://proton.me/mail",
+  "category": "企业邮箱",
+  "subtype": "国外企业邮箱",
+  "tags": [
+   "邮箱",
+   "加密",
+   "隐私"
+  ]
+ },
+ {
+  "name": "Yandex Mail",
+  "description": "俄罗斯主流邮箱服务，俄语市场外贸客户沟通常用",
+  "url": "https://mail.yandex.com",
+  "category": "企业邮箱",
+  "subtype": "国外企业邮箱",
+  "tags": [
+   "邮箱",
+   "俄语",
+   "外贸"
+  ]
+ },
+ {
+  "name": "腾讯企业邮箱",
+  "description": "腾讯官方企业邮箱，与微信、企业微信打通，国内使用广泛",
+  "url": "https://exmail.qq.com",
+  "category": "企业邮箱",
+  "subtype": "国内企业邮箱",
+  "tags": [
+   "企业邮箱",
+   "国内",
+   "腾讯"
+  ]
+ },
+ {
+  "name": "阿里企业邮箱",
+  "description": "阿里旗下企业邮箱，与钉钉、淘宝生态打通",
+  "url": "https://qiye.aliyun.com",
+  "category": "企业邮箱",
+  "subtype": "国内企业邮箱",
+  "tags": [
+   "企业邮箱",
+   "国内",
+   "阿里"
+  ]
+ },
+ {
+  "name": "网易企业邮箱",
+  "description": "网易老牌企业邮箱，反垃圾能力强，国内企业常用",
+  "url": "https://qiye.163.com",
+  "category": "企业邮箱",
+  "subtype": "国内企业邮箱",
+  "tags": [
+   "企业邮箱",
+   "国内",
+   "网易"
+  ]
+ },
+ {
+  "name": "263企业邮箱",
+  "description": "国内专注企业邮箱的服务商，外贸邮件与海外通路稳定",
+  "url": "https://www.263.net",
+  "category": "企业邮箱",
+  "subtype": "国内企业邮箱",
+  "tags": [
+   "企业邮箱",
+   "国内",
+   "外贸"
+  ]
+ },
+ {
+  "name": "网易邮箱大师",
+  "description": "网易出品的邮箱客户端，支持多账号聚合管理多个平台邮箱",
+  "url": "https://mail.163.com/dashi",
+  "category": "企业邮箱",
+  "subtype": "邮箱客户端",
+  "tags": [
+   "邮箱",
+   "客户端",
+   "聚合"
+  ]
+ },
+ {
+  "name": "Mailbird",
+  "description": "Windows 平台优秀邮件客户端，界面现代支持多邮箱整合",
+  "url": "https://www.getmailbird.com",
+  "category": "企业邮箱",
+  "subtype": "邮箱客户端",
+  "tags": [
+   "邮箱",
+   "客户端",
+   "Windows"
+  ]
+ },
+ {
+  "name": "Cloudflare CDN",
+  "description": "全球最大 CDN 与安全防护平台，加速网站并抵御 DDoS",
+  "url": "https://www.cloudflare.com",
+  "category": "CDN与网站加速",
+  "subtype": "国外CDN",
+  "tags": [
+   "CDN",
+   "加速",
+   "安全"
+  ]
+ },
+ {
+  "name": "阿里云CDN",
+  "description": "国内节点最多的 CDN 服务，静态加速与全站加速覆盖全场景",
+  "url": "https://www.aliyun.com/product/cdn",
+  "category": "CDN与网站加速",
+  "subtype": "国内CDN",
+  "tags": [
+   "CDN",
+   "加速",
+   "国内"
+  ]
+ },
+ {
+  "name": "腾讯云CDN",
+  "description": "腾讯云内容分发网络，与对象存储、直播点播联动",
+  "url": "https://cloud.tencent.com/product/cdn",
+  "category": "CDN与网站加速",
+  "subtype": "国内CDN",
+  "tags": [
+   "CDN",
+   "加速",
+   "国内"
+  ]
+ },
+ {
+  "name": "又拍云",
+  "description": "国内老牌云存储与 CDN 服务商，图片处理能力强",
+  "url": "https://www.upyun.com",
+  "category": "CDN与网站加速",
+  "subtype": "国内CDN",
+  "tags": [
+   "CDN",
+   "云存储",
+   "图片"
+  ]
+ },
+ {
+  "name": "七牛云",
+  "description": "国内对象存储与 CDN 平台，音视频与图片处理方案成熟",
+  "url": "https://www.qiniu.com",
+  "category": "CDN与网站加速",
+  "subtype": "国内CDN",
+  "tags": [
+   "CDN",
+   "云存储",
+   "对象存储"
+  ]
+ },
+ {
+  "name": "Fastly",
+  "description": "面向开发者的边缘云平台，实时配置文件分发性能强",
+  "url": "https://www.fastly.com",
+  "category": "CDN与网站加速",
+  "subtype": "国外CDN",
+  "tags": [
+   "CDN",
+   "边缘计算",
+   "海外"
+  ]
+ },
+ {
+  "name": "Bunny CDN",
+  "description": "高性价比海外 CDN，按流量计费灵活，独立站常用",
+  "url": "https://bunny.net",
+  "category": "CDN与网站加速",
+  "subtype": "国外CDN",
+  "tags": [
+   "CDN",
+   "加速",
+   "低价"
+  ]
+ },
+ {
+  "name": "KeyCDN",
+  "description": "海外轻量 CDN 服务，按量付费简单易用",
+  "url": "https://www.keycdn.com",
+  "category": "CDN与网站加速",
+  "subtype": "国外CDN",
+  "tags": [
+   "CDN",
+   "加速",
+   "海外"
+  ]
+ },
+ {
+  "name": "jsDelivr",
+  "description": "免费开源 CDN，加速 npm、GitHub 上的静态资源",
+  "url": "https://www.jsdelivr.com",
+  "category": "CDN与网站加速",
+  "subtype": "公共服务",
+  "tags": [
+   "CDN",
+   "开源",
+   "免费"
+  ]
+ },
+ {
+  "name": "Let's Encrypt",
+  "description": "免费自动化 SSL 证书颁发机构，让全站 HTTPS 零成本",
+  "url": "https://letsencrypt.org",
+  "category": "SSL证书",
+  "subtype": "免费证书",
+  "tags": [
+   "SSL",
+   "HTTPS",
+   "免费"
+  ]
+ },
+ {
+  "name": "ZeroSSL",
+  "description": "提供免费与付费 SSL 证书，支持 ACME 自动化签发",
+  "url": "https://zerossl.com",
+  "category": "SSL证书",
+  "subtype": "免费证书",
+  "tags": [
+   "SSL",
+   "HTTPS",
+   "证书"
+  ]
+ },
+ {
+  "name": "DigiCert",
+  "description": "全球顶级 SSL 证书颁发机构，企业级 EV/OV 证书首选",
+  "url": "https://www.digicert.com",
+  "category": "SSL证书",
+  "subtype": "付费证书",
+  "tags": [
+   "SSL",
+   "证书",
+   "企业"
+  ]
+ },
+ {
+  "name": "GeoTrust",
+  "description": "DigiCert 旗下证书品牌，性价比高的企业 SSL 证书",
+  "url": "https://www.geotrust.com",
+  "category": "SSL证书",
+  "subtype": "付费证书",
+  "tags": [
+   "SSL",
+   "证书",
+   "企业"
+  ]
+ },
+ {
+  "name": "GlobalSign",
+  "description": "老牌证书颁发机构，提供 SSL、代码签名等数字证书",
+  "url": "https://www.globalsign.com",
+  "category": "SSL证书",
+  "subtype": "付费证书",
+  "tags": [
+   "SSL",
+   "证书",
+   "海外"
+  ]
+ },
+ {
+  "name": "Sectigo",
+  "description": "全球出货量大的商业 CA，提供 OV/EV 及 wildcard 证书",
+  "url": "https://sectigo.com",
+  "category": "SSL证书",
+  "subtype": "付费证书",
+  "tags": [
+   "SSL",
+   "证书",
+   "海外"
+  ]
+ },
+ {
+  "name": "阿里云SSL证书",
+  "description": "阿里云 SSL 证书服务，一键申请部署国内主流品牌证书",
+  "url": "https://www.aliyun.com/product/cas",
+  "category": "SSL证书",
+  "subtype": "国内证书服务",
+  "tags": [
+   "SSL",
+   "证书",
+   "国内"
+  ]
+ },
+ {
+  "name": "腾讯云SSL证书",
+  "description": "腾讯云免费与付费证书申请，支持一键部署到云服务",
+  "url": "https://cloud.tencent.com/product/ssl",
+  "category": "SSL证书",
+  "subtype": "国内证书服务",
+  "tags": [
+   "SSL",
+   "证书",
+   "国内"
+  ]
+ },
+ {
+  "name": "Ahrefs Webmaster Tools",
+  "description": "Ahrefs 免费版站长工具，查询自己站点外链与关键词排名",
+  "url": "https://ahrefs.com/webmaster-tools",
+  "category": "SEO工具",
+  "subtype": "综合SEO",
+  "tags": [
+   "SEO",
+   "外链",
+   "关键词"
+  ]
+ },
+ {
+  "name": "Ubersuggest",
+  "description": "Neil Patel 出品的关键词与竞品分析工具，有免费额度",
+  "url": "https://neilpatel.com/ubersuggest",
+  "category": "SEO工具",
+  "subtype": "关键词工具",
+  "tags": [
+   "SEO",
+   "关键词",
+   "免费"
+  ]
+ },
+ {
+  "name": "Majestic",
+  "description": "老牌外链分析工具，Trust Flow 与 Citation Flow 指标知名",
+  "url": "https://majestic.com",
+  "category": "SEO工具",
+  "subtype": "外链分析",
+  "tags": [
+   "SEO",
+   "外链",
+   "反链"
+  ]
+ },
+ {
+  "name": "Serpstat",
+  "description": "集关键词、竞品、站点审计于一体的综合 SEO 平台",
+  "url": "https://serpstat.com",
+  "category": "SEO工具",
+  "subtype": "综合SEO",
+  "tags": [
+   "SEO",
+   "竞品",
+   "关键词"
+  ]
+ },
+ {
+  "name": "Moz Pro",
+  "description": "Moz 旗舰 SEO 套件，域名权重 DA 指标为行业通用参考",
+  "url": "https://moz.com/products/pro",
+  "category": "SEO工具",
+  "subtype": "综合SEO",
+  "tags": [
+   "SEO",
+   "外链",
+   "权重"
+  ]
+ },
+ {
+  "name": "All in One SEO",
+  "description": "老牌 WordPress SEO 插件，适合新手快速配置",
+  "url": "https://aioseo.com",
+  "category": "SEO工具",
+  "subtype": "SEO插件",
+  "tags": [
+   "SEO",
+   "WordPress",
+   "插件"
+  ]
+ },
+ {
+  "name": "Sitebulb",
+  "description": "专业的网站爬虫审计工具，可视化呈现技术 SEO 问题",
+  "url": "https://sitebulb.com",
+  "category": "SEO工具",
+  "subtype": "网站审计",
+  "tags": [
+   "SEO",
+   "审计",
+   "爬虫"
+  ]
+ },
+ {
+  "name": "Woorank",
+  "description": "网站 SEO 与健康度在线检测，生成营销改进报告",
+  "url": "https://www.woorank.com",
+  "category": "SEO工具",
+  "subtype": "网站审计",
+  "tags": [
+   "SEO",
+   "检测",
+   "报告"
+  ]
+ },
+ {
+  "name": "MozBar",
+  "description": "Moz 官方浏览器扩展，浏览网页时即时查看 DA/PA 指标",
+  "url": "https://moz.com/tools/mozbar",
+  "category": "SEO工具",
+  "subtype": "SEO插件",
+  "tags": [
+   "SEO",
+   "浏览器",
+   "扩展"
+  ]
+ },
+ {
+  "name": "SEOquake",
+  "description": "流行的 SEO 浏览器插件，快速查看页面 SEO 与关键词密度",
+  "url": "https://www.seoquake.com",
+  "category": "SEO工具",
+  "subtype": "SEO插件",
+  "tags": [
+   "SEO",
+   "浏览器",
+   "扩展"
+  ]
+ },
+ {
+  "name": "百度搜索资源平台",
+  "description": "百度官方站长平台，提交收录、抓取诊断与索引查询",
+  "url": "https://ziyuan.baidu.com",
+  "category": "SEO工具",
+  "subtype": "站长平台",
+  "tags": [
+   "SEO",
+   "百度",
+   "站长"
+  ]
+ },
+ {
+  "name": "Bing Webmaster Tools",
+  "description": "微软必应官方站长工具，提交站点地图与查询排名数据",
+  "url": "https://www.bing.com/webmasters",
+  "category": "SEO工具",
+  "subtype": "站长平台",
+  "tags": [
+   "SEO",
+   "必应",
+   "站长"
+  ]
+ },
+ {
+  "name": "5118",
+  "description": "国内老牌 SEO 与关键词大数据平台，长尾词挖掘与竞品分析",
+  "url": "https://www.5118.com",
+  "category": "SEO工具",
+  "subtype": "关键词工具",
+  "tags": [
+   "SEO",
+   "关键词",
+   "国内"
+  ]
+ },
+ {
+  "name": "爱站网",
+  "description": "国内站长查询工具站，收录域名备案、权重与关键词排名查询",
+  "url": "https://www.aizhan.com",
+  "category": "SEO工具",
+  "subtype": "站长工具",
+  "tags": [
+   "SEO",
+   "站长",
+   "国内"
+  ]
+ },
+ {
+  "name": "Clearscope",
+  "description": "AI 驱动的内容优化工具，基于竞品给出关键词覆盖建议",
+  "url": "https://www.clearscope.io",
+  "category": "SEO工具",
+  "subtype": "内容优化",
+  "tags": [
+   "SEO",
+   "内容",
+   "AI"
+  ]
+ },
+ {
+  "name": "Rank Tracker",
+  "description": "SEO PowerSuite 旗下排名追踪工具，批量监控关键词位置",
+  "url": "https://www.link-assistant.com/rank-tracker",
+  "category": "SEO工具",
+  "subtype": "排名监控",
+  "tags": [
+   "SEO",
+   "排名",
+   "监控"
+  ]
+ },
+ {
+  "name": "Profound",
+  "description": "头部 GEO 生成式引擎优化平台，监测品牌在 AI 搜索中的可见度",
+  "url": "https://www.tryprofound.com",
+  "category": "GEO优化",
+  "subtype": "GEO分析",
+  "tags": [
+   "GEO",
+   "AI搜索",
+   "品牌"
+  ]
+ },
+ {
+  "name": "Peec AI",
+  "description": "欧洲 GEO 工具，分析品牌在主流大模型回答中的曝光与情绪",
+  "url": "https://peec.ai",
+  "category": "GEO优化",
+  "subtype": "GEO分析",
+  "tags": [
+   "GEO",
+   "AI搜索",
+   "欧洲"
+  ]
+ },
+ {
+  "name": "Otterly.AI",
+  "description": "面向电商的 AI 搜索可见度监测工具，跟踪生成式引擎引用",
+  "url": "https://otterly.ai",
+  "category": "GEO优化",
+  "subtype": "GEO分析",
+  "tags": [
+   "GEO",
+   "AI搜索",
+   "电商"
+  ]
+ },
+ {
+  "name": "Goodie",
+  "description": "AI 搜索优化（AEO/GEO）平台，帮助品牌被大模型推荐",
+  "url": "https://www.goodie.ai",
+  "category": "GEO优化",
+  "subtype": "GEO分析",
+  "tags": [
+   "GEO",
+   "AEO",
+   "品牌"
+  ]
+ },
+ {
+  "name": "AthenaHQ",
+  "description": "生成式引擎优化平台，跨 AI 模型追踪与优化品牌可见度",
+  "url": "https://www.athenahq.ai",
+  "category": "GEO优化",
+  "subtype": "GEO分析",
+  "tags": [
+   "GEO",
+   "AI搜索",
+   "品牌"
+  ]
+ },
+ {
+  "name": "Rankscale AI",
+  "description": "AI 搜索排名追踪工具，监测品牌在 ChatGPT 等平台的引用份额",
+  "url": "https://rankscale.ai",
+  "category": "GEO优化",
+  "subtype": "GEO分析",
+  "tags": [
+   "GEO",
+   "AI搜索",
+   "排名"
+  ]
+ },
+ {
+  "name": "友盟+",
+  "description": "国内移动与网站数据分析平台，App 与 Web 数据打通",
+  "url": "https://www.umeng.com",
+  "category": "网站数据分析",
+  "subtype": "流量统计",
+  "tags": [
+   "统计",
+   "数据",
+   "国内"
+  ]
+ },
+ {
+  "name": "Matomo",
+  "description": "可自托管的开源网站分析平台，数据完全自主可控",
+  "url": "https://matomo.org",
+  "category": "网站数据分析",
+  "subtype": "流量统计",
+  "tags": [
+   "统计",
+   "开源",
+   "隐私"
+  ]
+ },
+ {
+  "name": "Plausible Analytics",
+  "description": "轻量隐私友好的网站统计工具，脚本小无需 cookie 弹窗",
+  "url": "https://plausible.io",
+  "category": "网站数据分析",
+  "subtype": "流量统计",
+  "tags": [
+   "统计",
+   "隐私",
+   "轻量"
+  ]
+ },
+ {
+  "name": "Umami",
+  "description": "开源简单的网站分析工具，可自建，界面清爽",
+  "url": "https://umami.is",
+  "category": "网站数据分析",
+  "subtype": "流量统计",
+  "tags": [
+   "统计",
+   "开源",
+   "自建"
+  ]
+ },
+ {
+  "name": "Microsoft Clarity",
+  "description": "微软免费热力图与用户行为分析工具，看清访客点击与滚动",
+  "url": "https://clarity.microsoft.com",
+  "category": "网站数据分析",
+  "subtype": "行为分析",
+  "tags": [
+   "热力图",
+   "行为分析",
+   "免费"
+  ]
+ },
+ {
+  "name": "Amplitude",
+  "description": "数字产品分析平台，深度用户行为与增长分析",
+  "url": "https://amplitude.com",
+  "category": "网站数据分析",
+  "subtype": "行为分析",
+  "tags": [
+   "数据分析",
+   "产品",
+   "增长"
+  ]
+ },
+ {
+  "name": "Google Tag Manager",
+  "description": "谷歌标签管理工具，无需改代码即可部署各类追踪脚本",
+  "url": "https://tagmanager.google.com",
+  "category": "网站数据分析",
+  "subtype": "标签管理",
+  "tags": [
+   "标签",
+   "统计",
+   "GTM"
+  ]
+ },
+ {
+  "name": "WordPress",
+  "description": "全球使用最广的建站系统，插件生态强大适合各类独立站",
+  "url": "https://wordpress.org",
+  "category": "建站平台",
+  "subtype": "开源建站",
+  "tags": [
+   "建站",
+   "CMS",
+   "WordPress"
+  ]
+ },
+ {
+  "name": "WordPress.com",
+  "description": "WordPress 官方托管建站服务，开箱即用免运维",
+  "url": "https://wordpress.com",
+  "category": "建站平台",
+  "subtype": "托管建站",
+  "tags": [
+   "建站",
+   "托管",
+   "WordPress"
+  ]
+ },
+ {
+  "name": "Webflow",
+  "description": "可视化设计建站平台，设计自由度高性能好，设计师最爱",
+  "url": "https://webflow.com",
+  "category": "建站平台",
+  "subtype": "SaaS建站",
+  "tags": [
+   "建站",
+   "可视化",
+   "设计"
+  ]
+ },
+ {
+  "name": "Carrd",
+  "description": "轻量单页建站工具，快速做落地页与作品集，价格便宜",
+  "url": "https://carrd.co",
+  "category": "建站平台",
+  "subtype": "SaaS建站",
+  "tags": [
+   "建站",
+   "落地页",
+   "轻量"
+  ]
+ },
+ {
+  "name": "BigCommerce",
+  "description": "老牌 SaaS 电商平台，适合中大型跨境独立站",
+  "url": "https://www.bigcommerce.com",
+  "category": "建站平台",
+  "subtype": "电商建站",
+  "tags": [
+   "建站",
+   "电商",
+   "独立站"
+  ]
+ },
+ {
+  "name": "店匠Shoplazza",
+  "description": "面向中国卖家的跨境独立站 SaaS 建站平台，本地化服务好",
+  "url": "https://www.shoplazza.com",
+  "category": "建站平台",
+  "subtype": "电商建站",
+  "tags": [
+   "建站",
+   "独立站",
+   "跨境"
+  ]
+ },
+ {
+  "name": "SHOPLINE",
+  "description": "亚洲领先的跨境电商独立站建站平台，中文支持完善",
+  "url": "https://www.shopline.com",
+  "category": "建站平台",
+  "subtype": "电商建站",
+  "tags": [
+   "建站",
+   "独立站",
+   "跨境"
+  ]
+ },
+ {
+  "name": "有赞",
+  "description": "国内私域电商 SaaS 平台，微商城、小程序与门店一体化",
+  "url": "https://www.youzan.com",
+  "category": "建站平台",
+  "subtype": "国内电商建站",
+  "tags": [
+   "建站",
+   "私域",
+   "国内"
+  ]
+ },
+ {
+  "name": "微盟",
+  "description": "国内领先的商业 SaaS 服务商，微信生态电商与营销方案",
+  "url": "https://www.weimob.com",
+  "category": "建站平台",
+  "subtype": "国内电商建站",
+  "tags": [
+   "建站",
+   "微信",
+   "国内"
+  ]
+ },
+ {
+  "name": "PrestaShop",
+  "description": "开源电商建站系统，欧洲市场使用广泛",
+  "url": "https://www.prestashop.com",
+  "category": "建站平台",
+  "subtype": "开源建站",
+  "tags": [
+   "建站",
+   "电商",
+   "开源"
+  ]
+ },
+ {
+  "name": "AfterShip",
+  "description": "国际包裹物流追踪平台，支持全球上千家快递，独立站常用",
+  "url": "https://www.aftership.com",
+  "category": "物流与追踪",
+  "subtype": "国际追踪",
+  "tags": [
+   "物流",
+   "追踪",
+   "独立站"
+  ]
+ },
+ {
+  "name": "USPS",
+  "description": "美国邮政服务，跨境直邮与美国本土派送常用",
+  "url": "https://www.usps.com",
+  "category": "物流与追踪",
+  "subtype": "国际快递",
+  "tags": [
+   "物流",
+   "邮政",
+   "美国"
+  ]
+ },
+ {
+  "name": "顺丰国际",
+  "description": "顺丰跨境物流服务，时效稳定，亚洲线路优势明显",
+  "url": "https://www.sf-international.com",
+  "category": "物流与追踪",
+  "subtype": "国际快递",
+  "tags": [
+   "物流",
+   "快递",
+   "跨境"
+  ]
+ },
+ {
+  "name": "中国邮政EMS",
+  "description": "万国邮联体系，跨境小包覆盖广价格低",
+  "url": "https://www.ems.com.cn",
+  "category": "物流与追踪",
+  "subtype": "国际快递",
+  "tags": [
+   "物流",
+   "邮政",
+   "跨境"
+  ]
+ },
+ {
+  "name": "菜鸟裹裹",
+  "description": "阿里旗下物流服务平台，国内外快递聚合查询与寄件",
+  "url": "https://www.cainiao.com",
+  "category": "物流与追踪",
+  "subtype": "国内物流",
+  "tags": [
+   "物流",
+   "菜鸟",
+   "查询"
+  ]
+ },
+ {
+  "name": "极兔速递",
+  "description": "东南亚及国内快递新势力，跨境电商物流选择之一",
+  "url": "https://www.jtexpress.com",
+  "category": "物流与追踪",
+  "subtype": "国内物流",
+  "tags": [
+   "物流",
+   "快递",
+   "跨境"
+  ]
+ },
+ {
+  "name": "ShipStation",
+  "description": "电商订单发货与物流打单平台，对接多平台多承运商",
+  "url": "https://www.shipstation.com",
+  "category": "物流与追踪",
+  "subtype": "发货管理",
+  "tags": [
+   "物流",
+   "打单",
+   "订单"
+  ]
+ },
+ {
+  "name": "Easyship",
+  "description": "跨境发货比价平台，一站式对接多家国际快递",
+  "url": "https://www.easyship.com",
+  "category": "物流与追踪",
+  "subtype": "发货管理",
+  "tags": [
+   "物流",
+   "比价",
+   "跨境"
+  ]
+ },
+ {
+  "name": "聚水潭",
+  "description": "国内电商 ERP 龙头，多平台订单、库存与财务一体化管理",
+  "url": "https://www.jushuitan.com",
+  "category": "电商ERP与工具",
+  "subtype": "国内ERP",
+  "tags": [
+   "ERP",
+   "订单",
+   "库存"
+  ]
+ },
+ {
+  "name": "旺店通",
+  "description": "国内电商 ERP 老牌，仓储与订单管理能力突出",
+  "url": "https://www.wangdiantong.com",
+  "category": "电商ERP与工具",
+  "subtype": "国内ERP",
+  "tags": [
+   "ERP",
+   "仓储",
+   "订单"
+  ]
+ },
+ {
+  "name": "赛盒ERP",
+  "description": "跨境电商 ERP，支持亚马逊、eBay 等多平台运营",
+  "url": "https://www.saihe.com",
+  "category": "电商ERP与工具",
+  "subtype": "跨境ERP",
+  "tags": [
+   "ERP",
+   "跨境",
+   "亚马逊"
+  ]
+ },
+ {
+  "name": "NetSuite",
+  "description": "Oracle 旗下云端 ERP，中大型跨境电商的财务与业务一体化",
+  "url": "https://www.netsuite.com",
+  "category": "电商ERP与工具",
+  "subtype": "国外ERP",
+  "tags": [
+   "ERP",
+   "财务",
+   "企业"
+  ]
+ },
+ {
+  "name": "Odoo",
+  "description": "开源企业管理套件，涵盖 ERP、CRM、进销存与电商",
+  "url": "https://www.odoo.com",
+  "category": "电商ERP与工具",
+  "subtype": "国外ERP",
+  "tags": [
+   "ERP",
+   "开源",
+   "CRM"
+  ]
+ },
+ {
+  "name": "Zendesk",
+  "description": "全球知名客服平台，工单、在线聊天与知识库一体化",
+  "url": "https://www.zendesk.com",
+  "category": "电商客服",
+  "subtype": "国外客服",
+  "tags": [
+   "客服",
+   "工单",
+   "海外"
+  ]
+ },
+ {
+  "name": "Freshdesk",
+  "description": "云端客服工单系统，性价比高适合成长型电商团队",
+  "url": "https://www.freshworks.com/freshdesk",
+  "category": "电商客服",
+  "subtype": "国外客服",
+  "tags": [
+   "客服",
+   "工单",
+   "SaaS"
+  ]
+ },
+ {
+  "name": "网易七鱼",
+  "description": "网易旗下智能客服系统，在线客服与呼叫中心一体",
+  "url": "https://www.qiyukf.com",
+  "category": "电商客服",
+  "subtype": "国内客服",
+  "tags": [
+   "客服",
+   "智能",
+   "国内"
+  ]
+ },
+ {
+  "name": "智齿客服",
+  "description": "国内智能客服平台，机器人+人工协同，电商场景成熟",
+  "url": "https://www.sobot.com",
+  "category": "电商客服",
+  "subtype": "国内客服",
+  "tags": [
+   "客服",
+   "机器人",
+   "国内"
+  ]
+ },
+ {
+  "name": "Udesk",
+  "description": "国内全渠道客服平台，在线、电话、工单统一接入",
+  "url": "https://www.udesk.cn",
+  "category": "电商客服",
+  "subtype": "国内客服",
+  "tags": [
+   "客服",
+   "全渠道",
+   "国内"
+  ]
+ },
+ {
+  "name": "ManyChat",
+  "description": "Facebook/Instagram 聊天机器人营销工具，社交引流常用",
+  "url": "https://manychat.com",
+  "category": "电商客服",
+  "subtype": "社交客服",
+  "tags": [
+   "客服",
+   "聊天机器人",
+   "社媒"
+  ]
+ },
+ {
+  "name": "Constant Contact",
+  "description": "老牌邮件营销平台，模板丰富适合中小企业",
+  "url": "https://www.constantcontact.com",
+  "category": "邮件营销",
+  "subtype": "邮件营销",
+  "tags": [
+   "邮件",
+   "EDM",
+   "营销"
+  ]
+ },
+ {
+  "name": "AWeber",
+  "description": "老牌邮件营销服务商，自动回复与列表管理成熟",
+  "url": "https://www.aweber.com",
+  "category": "邮件营销",
+  "subtype": "邮件营销",
+  "tags": [
+   "邮件",
+   "EDM",
+   "营销"
+  ]
+ },
+ {
+  "name": "ConvertKit",
+  "description": "面向创作者的邮件营销平台，适合内容变现与订阅运营",
+  "url": "https://kit.com",
+  "category": "邮件营销",
+  "subtype": "邮件营销",
+  "tags": [
+   "邮件",
+   "订阅",
+   "创作者"
+  ]
+ },
+ {
+  "name": "Brevo",
+  "description": "原名 Sendinblue，邮件营销+短信+CRM 一体化平台",
+  "url": "https://www.brevo.com",
+  "category": "邮件营销",
+  "subtype": "邮件营销",
+  "tags": [
+   "邮件",
+   "EDM",
+   "CRM"
+  ]
+ },
+ {
+  "name": "ActiveCampaign",
+  "description": "邮件营销与营销自动化平台，客户旅程编排强",
+  "url": "https://www.activecampaign.com",
+  "category": "邮件营销",
+  "subtype": "营销自动化",
+  "tags": [
+   "邮件",
+   "自动化",
+   "CRM"
+  ]
+ },
+ {
+  "name": "MailerLite",
+  "description": "简洁易用的邮件营销工具，免费额度大方适合起步",
+  "url": "https://www.mailerlite.com",
+  "category": "邮件营销",
+  "subtype": "邮件营销",
+  "tags": [
+   "邮件",
+   "EDM",
+   "免费"
+  ]
+ },
+ {
+  "name": "Amazon Associates",
+  "description": "亚马逊联盟营销计划，通过推荐商品赚取佣金",
+  "url": "https://affiliate-program.amazon.com",
+  "category": "联盟与推广",
+  "subtype": "联盟平台",
+  "tags": [
+   "联盟",
+   "佣金",
+   "亚马逊"
+  ]
+ },
+ {
+  "name": "ShareASale",
+  "description": "老牌联盟营销网络，连接商家与推广者的 CPS 平台",
+  "url": "https://www.shareasale.com",
+  "category": "联盟与推广",
+  "subtype": "联盟平台",
+  "tags": [
+   "联盟",
+   "CPS",
+   "推广"
+  ]
+ },
+ {
+  "name": "CJ Affiliate",
+  "description": "全球大型联盟营销网络，众多品牌在此投放 CPS 计划",
+  "url": "https://www.cj.com",
+  "category": "联盟与推广",
+  "subtype": "联盟平台",
+  "tags": [
+   "联盟",
+   "CPS",
+   "品牌"
+  ]
+ },
+ {
+  "name": "Impact",
+  "description": "企业级伙伴营销平台，联盟与红人合作管理",
+  "url": "https://www.impact.com",
+  "category": "联盟与推广",
+  "subtype": "联盟平台",
+  "tags": [
+   "联盟",
+   "红人",
+   "伙伴营销"
+  ]
+ },
+ {
+  "name": "Awin",
+  "description": "欧洲大型联盟营销网络，电商 CPS 资源多",
+  "url": "https://www.awin.com",
+  "category": "联盟与推广",
+  "subtype": "联盟平台",
+  "tags": [
+   "联盟",
+   "CPS",
+   "欧洲"
+  ]
+ },
+ {
+  "name": "ClickBank",
+  "description": "数字产品联盟平台，虚拟商品推广佣金高",
+  "url": "https://www.clickbank.com",
+  "category": "联盟与推广",
+  "subtype": "联盟平台",
+  "tags": [
+   "联盟",
+   "数字产品",
+   "佣金"
+  ]
+ },
+ {
+  "name": "PartnerStack",
+  "description": "SaaS 与 B2B 伙伴营销平台，渠道分销管理",
+  "url": "https://www.partnerstack.com",
+  "category": "联盟与推广",
+  "subtype": "联盟平台",
+  "tags": [
+   "联盟",
+   "SaaS",
+   "B2B"
+  ]
+ },
+ {
+  "name": "京东联盟",
+  "description": "京东官方推广联盟，京东自营商品 CPS 推广",
+  "url": "https://union.jd.com",
+  "category": "联盟与推广",
+  "subtype": "国内联盟",
+  "tags": [
+   "联盟",
+   "京东",
+   "国内"
+  ]
+ },
+ {
+  "name": "多多进宝",
+  "description": "拼多多官方推广平台，多多客 CPS 分销",
+  "url": "https://jinbao.pinduoduo.com",
+  "category": "联盟与推广",
+  "subtype": "国内联盟",
+  "tags": [
+   "联盟",
+   "拼多多",
+   "国内"
+  ]
+ },
+ {
+  "name": "Meta Ads",
+  "description": "Facebook 与 Instagram 广告管理平台，社交电商投放主力",
+  "url": "https://www.facebook.com/business/ads",
+  "category": "联盟与推广",
+  "subtype": "广告投放",
+  "tags": [
+   "广告",
+   "Facebook",
+   "社媒"
+  ]
+ },
+ {
+  "name": "小蓝本",
+  "description": "企业信息与商业关系查询工具，快速了解公司背景",
+  "url": "https://www.xiaolanben.com",
+  "category": "企业与合规查询",
+  "subtype": "工商查询",
+  "tags": [
+   "企业",
+   "查询",
+   "关系"
+  ]
+ },
+ {
+  "name": "企知道",
+  "description": "企业科技创新信息与知识产权查询平台",
+  "url": "https://www.qizhidao.com",
+  "category": "企业与合规查询",
+  "subtype": "企业服务",
+  "tags": [
+   "企业",
+   "知识产权",
+   "查询"
+  ]
+ },
+ {
+  "name": "权大师",
+  "description": "一站式知识产权服务平台，商标注册、查询与代理",
+  "url": "https://www.quandashi.com",
+  "category": "企业与合规查询",
+  "subtype": "商标服务",
+  "tags": [
+   "商标",
+   "知产",
+   "代理"
+  ]
+ },
+ {
+  "name": "猪八戒网",
+  "description": "国内服务众包平台，商标、设计、开发等企业服务可外包",
+  "url": "https://www.zbj.com",
+  "category": "企业与合规查询",
+  "subtype": "企业服务",
+  "tags": [
+   "外包",
+   "服务",
+   "众包"
+  ]
+ },
+ {
+  "name": "国家税务总局",
+  "description": "国家税务总局官网，政策、办税与个人企业税务服务",
+  "url": "https://www.chinatax.gov.cn",
+  "category": "企业与合规查询",
+  "subtype": "税务政务",
+  "tags": [
+   "税务",
+   "官方",
+   "政策"
+  ]
+ },
+ {
+  "name": "Adobe Stock",
+  "description": "Adobe 旗下素材库，与 PS/AI 无缝集成的高质量素材",
+  "url": "https://stock.adobe.com",
+  "category": "电商素材资源",
+  "subtype": "图片素材",
+  "tags": [
+   "素材",
+   "图片",
+   "Adobe"
+  ]
+ },
+ {
+  "name": "DeepL Write",
+  "description": "DeepL 出品的英文写作润色工具，提升外贸邮件与文案质量",
+  "url": "https://www.deepl.com/write",
+  "category": "翻译与本地化",
+  "subtype": "写作润色",
+  "tags": [
+   "写作",
+   "润色",
+   "英文"
+  ]
+ },
+ {
+  "name": "Grammarly",
+  "description": "英文语法检查与写作辅助，外贸邮件和文案纠错必备",
+  "url": "https://www.grammarly.com",
+  "category": "翻译与本地化",
+  "subtype": "写作润色",
+  "tags": [
+   "写作",
+   "语法",
+   "英文"
+  ]
+ },
+ {
+  "name": "Weglot",
+  "description": "网站多语言本地化插件，自动翻译并管理多语种页面",
+  "url": "https://weglot.com",
+  "category": "翻译与本地化",
+  "subtype": "本地化工具",
+  "tags": [
+   "本地化",
+   "多语言",
+   "独立站"
+  ]
+ }
+]

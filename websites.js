@@ -40755,6 +40755,14 @@ const websitesDatabase = [
         "category": "翻译与本地化",
         "subtype": "本地化工具",
         "tags": ["本地化", "多语言", "独立站"]
+    },
+    {
+        "name": "Google 搜索中心",
+        "description": "Google 官方搜索开发者文档中心，提供搜索优化指南、算法更新与 Search Console 使用说明",
+        "url": "https://developers.google.com/search?hl=zh-cn",
+        "category": "SEO工具",
+        "subtype": "官方资源",
+        "tags": ["SEO", "Google", "官方文档", "站长"]
     }
 ,
         {

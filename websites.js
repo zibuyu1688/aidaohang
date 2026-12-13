@@ -40756,7 +40756,95 @@ const websitesDatabase = [
         "subtype": "本地化工具",
         "tags": ["本地化", "多语言", "独立站"]
     }
-
+,
+        {
+            name: "TrustMRR",
+            description: "通过支付服务商 API 读取收入数据的创业项目榜，可看收入、MRR、订阅数与项目收购入口；定价等描述字段仍属创始人自填。",
+            url: "https://trustmrr.com/",
+            category: "跨境电商工具",
+            subtype: "竞品分析",
+            tags: ["收入核验", "MRR", "独立开发", "竞品分析", "SaaS"]
+        },
+        {
+            name: "MRRSignal",
+            description: "用只读支付密钥读取活跃订阅并折算美元的 MRR 榜，创始人可公开精确值或区间；预测和 AI 文字与核验数字分开标注。",
+            url: "https://mrrsignal.com/",
+            category: "跨境电商工具",
+            subtype: "竞品分析",
+            tags: ["收入核验", "MRR", "支付数据", "独立开发", "SaaS"]
+        },
+        {
+            name: "Indie Hackers Products",
+            description: "独立开发者的产品目录与社区，包含产品页、创始人复盘、发布记录和部分 Stripe 核验收入。",
+            url: "https://www.indiehackers.com/products",
+            category: "创意灵感",
+            subtype: "产品发现",
+            tags: ["独立开发", "产品目录", "创业社区", "冷启动", "案例复盘"]
+        },
+        {
+            name: "Baremetrics Open Startups",
+            description: "创始人自愿公开的 Baremetrics 仪表盘集合，可看 MRR、净收入、活跃客户、用户与收入流失等指标。",
+            url: "https://baremetrics.com/open-startups",
+            category: "AI数据分析",
+            subtype: "行业数据",
+            tags: ["MRR", "留存分析", "订阅业务", "公开数据", "流失率"]
+        },
+        {
+            name: "Indie Page",
+            description: "把同一独立开发者的多个产品、社交链接和订阅入口聚合到一页，部分产品可连接 Stripe 或 Lemon Squeezy 展示收入徽章。",
+            url: "https://indiepa.ge/",
+            category: "创意灵感",
+            subtype: "产品发现",
+            tags: ["独立开发", "产品矩阵", "开发者主页", "Build in Public", "收入徽章"]
+        },
+        {
+            name: "Microns.io",
+            description: "微型 SaaS 与线上项目买卖市场，展示 ARR/TTM 收入、挂牌价或退出价，交易前仍需自行尽调。",
+            url: "https://www.microns.io/",
+            category: "跨境电商工具",
+            subtype: "市场调研",
+            tags: ["微型项目", "项目交易", "Micro SaaS", "挂牌价", "尽职调查"]
+        },
+        {
+            name: "TrustMRR · Sonder 数据页",
+            description: "Sonder 在 TrustMRR 的公开数据页：Stripe API 读取月收入、MRR、活跃订阅与同步时间；定价、描述为自填。",
+            url: "https://trustmrr.com/startup/sonder",
+            category: "跨境电商工具",
+            subtype: "竞品分析",
+            tags: ["Sonder", "收入核验", "Stripe", "MRR", "案例数据"]
+        },
+        {
+            name: "MRRSignal 核验说明",
+            description: "MRRSignal 官方核验规则，说明只读密钥、订阅按月折算、币种换算、人工审核标记与公开范围。",
+            url: "https://mrrsignal.com/verification",
+            category: "AI数据分析",
+            subtype: "行业数据",
+            tags: ["MRRSignal", "核验说明", "只读密钥", "MRR口径", "官方文档"]
+        },
+        {
+            name: "Sonder",
+            description: "把书稿 PDF 和封面生成图书营销短视频、轮播图和 Amazon 广告视频，面向独立作者与出版方。",
+            url: "https://www.yousonder.com/",
+            category: "AI视频工具",
+            subtype: "视频生成",
+            tags: ["AI视频", "图书营销", "短视频", "内容生成", "独立开发"]
+        },
+        {
+            name: "Sonder 官方 FAQ",
+            description: "Sonder 官方 FAQ，说明目标用户、四类视频、$49/$99/$209 月付、年付优惠、额度包和 7 天试用。",
+            url: "https://www.yousonder.com/faq",
+            category: "AI视频工具",
+            subtype: "视频生成",
+            tags: ["Sonder", "官方FAQ", "定价", "免费试用", "图书营销"]
+        },
+        {
+            name: "用收入榜找小工具机会的 4 步法",
+            description: "用 TrustMRR、MRRSignal 等六个平台做小工具机会调研的四步法，附 Sonder 数据案例与来源边界。",
+            url: "https://www.scys.ai/insights/micro-tool-revenue-research-workflow/",
+            category: "资讯与媒体",
+            subtype: "行业资讯",
+            tags: ["独立开发", "产品调研", "收入榜", "方法论", "scys.ai"]
+        }
     ];
 
 // 旧的固定热门列表。首页展示改由 hot-tools.js 的 16 个 AI 工具负责，见 docs/hot-tools.md。

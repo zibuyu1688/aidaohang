@@ -40677,6 +40677,142 @@ const websitesDatabase = [
         "tags": ["联盟", "拼多多", "国内"]
     },
     {
+        "name": "Walmart Affiliate",
+        "description": "沃尔玛官方联盟，推广 Walmart.com 商品赚取佣金。官网写明佣金约为 1%–4%，回访窗口为 3 天",
+        "url": "https://affiliates.walmart.com",
+        "category": "联盟与推广",
+        "subtype": "电商联盟",
+        "tags": ["联盟", "沃尔玛", "电商", "CPS"]
+    },
+    {
+        "name": "Target Partners",
+        "description": "塔吉特官方联盟，通过 Impact 推广 Target 商品。官网写明佣金最高 8%，Cookie 为 7 天",
+        "url": "https://partners.target.com",
+        "category": "联盟与推广",
+        "subtype": "电商联盟",
+        "tags": ["联盟", "塔吉特", "家居", "CPS"]
+    },
+    {
+        "name": "Etsy Affiliate",
+        "description": "Etsy 官方联盟，推广手工、设计与礼品类商品。官网政策写明由 Rakuten 运营，佣金按个案确定",
+        "url": "https://www.etsy.com/affiliates",
+        "category": "联盟与推广",
+        "subtype": "电商联盟",
+        "tags": ["联盟", "Etsy", "手工", "礼品"]
+    },
+    {
+        "name": "Levanta",
+        "description": "连接品牌卖家与内容创作者的联盟平台，覆盖 Amazon、Walmart、Shopify、Wayfair 与 TikTok 等渠道",
+        "url": "https://levanta.io",
+        "category": "联盟与推广",
+        "subtype": "联盟平台",
+        "tags": ["联盟", "创作者", "Amazon", "品牌"]
+    },
+    {
+        "name": "AliExpress Portals",
+        "description": "速卖通官方联盟入口，推广 AliExpress 商品订单并赚取佣金",
+        "url": "https://portals.aliexpress.com",
+        "category": "联盟与推广",
+        "subtype": "电商联盟",
+        "tags": ["联盟", "速卖通", "跨境", "CPS"]
+    },
+    {
+        "name": "Temu Affiliate",
+        "description": "Temu 官方联盟计划，通过分享链接或邀请码推广商品并带来符合条件的新用户",
+        "url": "https://www.temu.com/affiliate_recruit.html",
+        "category": "联盟与推广",
+        "subtype": "电商联盟",
+        "tags": ["联盟", "Temu", "跨境", "CPS"]
+    },
+    {
+        "name": "TikTok Shop Affiliate",
+        "description": "TikTok Shop 美国站官方联盟，创作者推广商品赚取佣金，商家也可招募达人分销",
+        "url": "https://business.tiktokshop.com/us/affiliate",
+        "category": "联盟与推广",
+        "subtype": "电商联盟",
+        "tags": ["联盟", "TikTok", "短视频", "达人"]
+    },
+    {
+        "name": "Rakuten Advertising",
+        "description": "全球联盟营销网络，连接品牌广告主与内容推广者",
+        "url": "https://rakutenadvertising.com",
+        "category": "联盟与推广",
+        "subtype": "联盟平台",
+        "tags": ["联盟", "CPS", "乐天", "网络"]
+    },
+    {
+        "name": "Digistore24",
+        "description": "数字产品联盟平台，推广者可挑选虚拟商品赚取佣金，商家也可上架产品招募分销",
+        "url": "https://www.digistore24.com",
+        "category": "联盟与推广",
+        "subtype": "联盟平台",
+        "tags": ["联盟", "数字产品", "分销", "CPS"]
+    },
+    {
+        "name": "Shopify Affiliate",
+        "description": "Shopify 官方联盟计划，推荐新商家开通店铺并赚取佣金",
+        "url": "https://www.shopify.com/affiliates",
+        "category": "联盟与推广",
+        "subtype": "品牌联盟",
+        "tags": ["联盟", "Shopify", "独立站", "推荐"]
+    },
+    {
+        "name": "Semrush Affiliate",
+        "description": "Semrush 官方联盟计划，推广 SEO 与营销工具套餐并赚取佣金",
+        "url": "https://www.semrush.com/lp/affiliate-program/en/",
+        "category": "联盟与推广",
+        "subtype": "品牌联盟",
+        "tags": ["联盟", "Semrush", "SEO", "SaaS"]
+    },
+    {
+        "name": "HubSpot Affiliate",
+        "description": "HubSpot 官方联盟计划，面向内容创作者推广 CRM 与营销软件",
+        "url": "https://www.hubspot.com/partners/affiliates",
+        "category": "联盟与推广",
+        "subtype": "品牌联盟",
+        "tags": ["联盟", "HubSpot", "CRM", "SaaS"]
+    },
+    {
+        "name": "Fiverr Affiliates",
+        "description": "Fiverr 官方联盟计划，推广自由职业服务市场并赚取佣金",
+        "url": "https://www.fiverr.com/partnerships/affiliates",
+        "category": "联盟与推广",
+        "subtype": "品牌联盟",
+        "tags": ["联盟", "Fiverr", "自由职业", "服务"]
+    },
+    {
+        "name": "Affitor",
+        "description": "面向 SaaS 商家的联盟计划工具，用来招募分销伙伴、追踪推荐并结算佣金",
+        "url": "https://affitor.com",
+        "category": "联盟与推广",
+        "subtype": "分销工具",
+        "tags": ["分销", "SaaS", "联盟软件", "商家"]
+    },
+    {
+        "name": "Rewardful",
+        "description": "面向 SaaS 的联盟与推荐管理工具，可对接 Stripe 招募分销伙伴",
+        "url": "https://www.rewardful.com",
+        "category": "联盟与推广",
+        "subtype": "分销工具",
+        "tags": ["分销", "SaaS", "Stripe", "推荐"]
+    },
+    {
+        "name": "FirstPromoter",
+        "description": "面向 SaaS 的联盟与推荐计划工具，用来招募分销、追踪转化并发放佣金",
+        "url": "https://firstpromoter.com",
+        "category": "联盟与推广",
+        "subtype": "分销工具",
+        "tags": ["分销", "SaaS", "联盟软件", "推荐"]
+    },
+    {
+        "name": "Tolt",
+        "description": "面向 SaaS 的联盟与推荐计划工具，可对接 Stripe、Paddle 等账单系统招募分销",
+        "url": "https://tolt.com",
+        "category": "联盟与推广",
+        "subtype": "分销工具",
+        "tags": ["分销", "SaaS", "Stripe", "推荐"]
+    },
+    {
         "name": "Meta Ads",
         "description": "Facebook 与 Instagram 广告管理平台，社交电商投放主力",
         "url": "https://www.facebook.com/business/ads",

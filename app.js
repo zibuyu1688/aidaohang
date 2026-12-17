@@ -271,11 +271,15 @@ function refreshHotCardDescriptions() {
 }
 
 // 创建热门网站元素。名称用数据库品牌名，说明用当前界面语言。
+// 使用真实 <a> 标签并声明 rel="nofollow noopener"：外链不传递权重，同时避免 window.opener 泄露。
 function createHotSiteElement(site, entry) {
-    const div = document.createElement('div');
+    const div = document.createElement('a');
     div.className = 'hot-item';
     div.setAttribute('role', 'listitem');
     div.dataset.url = entry.url;
+    div.href = site.url;
+    div.target = '_blank';
+    div.rel = 'nofollow noopener noreferrer';
 
     const title = document.createElement('h4');
     title.textContent = typeof hotToolName === 'function' ? hotToolName(entry, site.name) : site.name;
@@ -283,9 +287,11 @@ function createHotSiteElement(site, entry) {
     text.textContent = hotBlurb(entry);
     div.append(title, text);
 
-    div.addEventListener('click', () => {
-        if (hotDragged) return;
-        window.open(site.url, '_blank', 'noopener');
+    // 横向拖拽时拦截误触发跳转
+    div.addEventListener('click', (e) => {
+        if (hotDragged) {
+            e.preventDefault();
+        }
     });
 
     return div;
@@ -1149,40 +1155,40 @@ function updateLoadMoreButton() {
     console.log('✅ 没有更多结果，隐藏按钮');
 }
 
-// 创建结果元素
+// 创建结果元素。使用真实 <a> 标签并声明 rel="nofollow noopener"，外链不传递权重。
 function createResultElement(site) {
-    const div = document.createElement('div');
-    div.className = 'result-item';
-    
+    const link = document.createElement('a');
+    link.className = 'result-item';
+    link.href = site.url;
+    link.target = '_blank';
+    link.rel = 'nofollow noopener noreferrer';
+
     const isAI = site.source === 'ai';
     const tagText = isAI ? t('tag.ai') : site.category;
     const subtypeText = !isAI && site.subtype ? site.subtype : '';
-    
+
     // 获取分类颜色。AI 标签用固定原文键，避免译文改变配色。
     const colorScheme = getCategoryColor(isAI ? 'AI推荐' : tagText);
-    
+
     // 创建标签样式
     const tagStyle = `background: ${colorScheme.bg}; color: ${colorScheme.text};`;
     const subtypeStyle = 'background: rgba(102, 126, 234, 0.12); color: #4c51bf;';
     const subtypeHtml = subtypeText
-        ? `<span class="tag subtype-tag" style="${subtypeStyle}">${subtypeText}</span>`
+        ? `<span class="tag subtype-tag" style="${subtypeStyle}">${escapeHtml(subtypeText)}</span>`
         : '';
-    
-    div.innerHTML = `
+
+    // 动态文本一律转义，避免数据里的特殊字符破坏结构
+    link.innerHTML = `
         <div class="result-header">
-        <span class="tag category-tag" style="${tagStyle}">${tagText}</span>
+        <span class="tag category-tag" style="${tagStyle}">${escapeHtml(tagText)}</span>
         ${subtypeHtml}
-        <h3>${site.name}</h3>
+        <h3>${escapeHtml(site.name)}</h3>
         </div>
-        <div class="url">${site.url}</div>
-        <p>${site.description}</p>
+        <div class="url">${escapeHtml(site.url)}</div>
+        <p>${escapeHtml(site.description)}</p>
     `;
-    
-    div.addEventListener('click', () => {
-        window.open(site.url, '_blank');
-    });
-    
-    return div;
+
+    return link;
 }
 
 function refreshHintText() {
